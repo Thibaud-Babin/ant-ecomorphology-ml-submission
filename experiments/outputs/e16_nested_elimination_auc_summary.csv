@@ -1,0 +1,9 @@
+variant,task,auc_selected,auc_all9,delta
+morpho,diet,0.6504,0.6557,-0.0054
+morpho,foraging,0.6376,0.6548,-0.0172
+morpho,habitat,0.4928,0.5186,-0.0258
+morpho,nesting,0.5828,0.6375,-0.0547
+morpho+tree,diet,0.7292,0.7428,-0.0136
+morpho+tree,foraging,0.744,0.7492,-0.0052
+morpho+tree,habitat,0.526,0.5315,-0.0056
+morpho+tree,nesting,0.5679,0.5861,-0.0181

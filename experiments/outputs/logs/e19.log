@@ -1,0 +1,14 @@
+=== Holm correction (5 tests, morphology shuffled within 20 clades) ===
+                      p  p_holm
+nesting         0.0050  0.0249
+open vs closed  0.0699  0.2796
+habitat         0.1905  0.5714
+diet            0.2381  0.5714
+foraging        0.2857  0.5714
+
+=== random-fold inflation, Table 1 setup ===
+            features  genus  random  gain_diet  gain_nesting  gain_foraging  gain_habitat  inflation
+         Morphology  0.613   0.672      0.068         0.035          0.073         0.061      0.059
+     Tree (25 axes)  0.624   0.753      0.102         0.143          0.146         0.126      0.129
+  Morphology + tree  0.652   0.764      0.088         0.103          0.126         0.130      0.112
+5 nearest relatives  0.623   0.756      0.116         0.132          0.161         0.125      0.133

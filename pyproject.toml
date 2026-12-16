@@ -1,0 +1,20 @@
+[project]
+name = "ant-ecomorphology-ml"
+version = "0.1.0"
+description = "Predicting ant ecology from worker morphology with machine learning"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "pyreadr",
+    "rdata",
+    "matplotlib",
+    "seaborn",
+    "shap",
+    "xgboost",
+]
+
+[tool.uv]
+# Analysis scripts, not an installable package.
+package = false

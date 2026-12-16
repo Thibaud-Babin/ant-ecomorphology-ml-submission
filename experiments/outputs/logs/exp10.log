@@ -1,0 +1,110 @@
+diet 0
+diet 1
+diet 2
+diet 3
+diet 4
+diet 5
+diet 6
+diet 7
+diet 8
+diet 9
+diet 10
+diet 11
+diet 12
+diet 13
+diet 14
+diet 15
+diet 16
+diet 17
+diet 18
+diet 19
+nesting 0
+nesting 1
+nesting 2
+nesting 3
+nesting 4
+nesting 5
+nesting 6
+nesting 7
+nesting 8
+nesting 9
+nesting 10
+nesting 11
+nesting 12
+nesting 13
+nesting 14
+nesting 15
+nesting 16
+nesting 17
+nesting 18
+nesting 19
+foraging 0
+foraging 1
+foraging 2
+foraging 3
+foraging 4
+foraging 5
+foraging 6
+foraging 7
+foraging 8
+foraging 9
+foraging 10
+foraging 11
+foraging 12
+foraging 13
+foraging 14
+foraging 15
+foraging 16
+foraging 17
+foraging 18
+foraging 19
+
+=== mean elimination rank (9 = most important) | morph only ===
+task                 diet  foraging  nesting
+trait                                       
+Mand_L_H_MLF_rel      7.2       5.3      7.6
+Eye_L_EL_rel          8.9       8.8      6.6
+Meta_Femur_L_ML_rel   5.3       6.2      5.4
+Head_W_HW_rel         2.4       5.8      5.3
+Scape_L_SL_rel        2.4       2.8      5.2
+log_size              4.9       4.1      4.6
+Head_L_HL_rel         6.4       6.8      4.2
+Pronotal_W_PW_rel     3.6       2.6      3.6
+eyeless               4.0       2.6      2.6
+share of subsamples where trait is in the last 3 survivors:
+task                 diet  foraging  nesting
+trait                                       
+Eye_L_EL_rel         1.00      1.00     0.45
+Head_L_HL_rel        0.55      0.65     0.25
+Head_W_HW_rel        0.00      0.50     0.40
+Mand_L_H_MLF_rel     0.75      0.20     0.75
+Meta_Femur_L_ML_rel  0.25      0.40     0.20
+Pronotal_W_PW_rel    0.10      0.00     0.15
+Scape_L_SL_rel       0.00      0.05     0.40
+eyeless              0.05      0.05     0.00
+log_size             0.30      0.15     0.40
+
+=== mean elimination rank (9 = most important) | morph + tree ===
+task                 diet  foraging  nesting
+trait                                       
+log_size              5.8       3.0      7.4
+Head_L_HL_rel         6.4       6.0      6.3
+Mand_L_H_MLF_rel      5.4       2.0      5.8
+Scape_L_SL_rel        3.8       3.6      5.7
+Pronotal_W_PW_rel     7.1       2.9      5.6
+Eye_L_EL_rel          2.8       6.8      4.6
+Meta_Femur_L_ML_rel   6.6       7.8      4.5
+eyeless               4.4       5.0      3.1
+Head_W_HW_rel         2.8       7.8      2.0
+share of subsamples where trait is in the last 3 survivors:
+task                 diet  foraging  nesting
+trait                                       
+Eye_L_EL_rel         0.10      0.65     0.25
+Head_L_HL_rel        0.45      0.30     0.50
+Head_W_HW_rel        0.10      0.85     0.05
+Mand_L_H_MLF_rel     0.30      0.00     0.45
+Meta_Femur_L_ML_rel  0.55      0.80     0.15
+Pronotal_W_PW_rel    0.70      0.00     0.35
+Scape_L_SL_rel       0.20      0.10     0.25
+eyeless              0.10      0.25     0.20
+log_size             0.50      0.05     0.80

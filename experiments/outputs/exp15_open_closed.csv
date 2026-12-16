@@ -1,0 +1,11 @@
+version,features,auc,sd
+both-labels,morph,0.593,0.013
+both-labels,tree (25 train-only),0.55,0.023
+both-labels,morph + tree,0.577,0.02
+both-labels,relatives,0.594,0.009
+both-labels,morph + relatives,0.602,0.029
+strict,morph,0.639,0.021
+strict,tree (25 train-only),0.611,0.03
+strict,morph + tree,0.608,0.022
+strict,relatives,0.525,0.029
+strict,morph + relatives,0.634,0.026

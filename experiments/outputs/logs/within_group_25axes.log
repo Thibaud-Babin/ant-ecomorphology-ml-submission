@@ -1,0 +1,88 @@
+R — real genus, composition-corrected concordance ...
+C:\Users\Thibaud\AppData\Roaming\Python\Python314\site-packages\rdata\conversion\_conversion.py:918: UserWarning: Missing constructor for R class "phylo". The underlying R object is returned instead.
+  warnings.warn(
+  R diet: done
+  R nesting: done
+  R foraging: done
+  R habitat: done
+P — pseudo-genus fold, keep vs no relatives ...
+  P diet: done
+  P nesting: done
+  P foraging: done
+  P habitat: done
+K — genera with g >= 10, 3-fold ...
+  K diet: done
+  K nesting: done
+  K foraging: done
+  K habitat: done
+
+=== R (real genus): nearest congener vs a random congener ===
+(AUC is not usable inside a closed group: the label count is fixed, so
+ 'copy your congeners' is 0% accurate for any balanced composition.)
+    task  n_cells  observed  expected  mean_delta  share_positive  sign_test_p  median_n
+    diet       42     0.508     0.521      -0.014           0.452        0.780         9
+ nesting       68     0.485     0.499      -0.014           0.441        0.863         7
+foraging       30     0.638     0.547       0.091           0.733        0.008         9
+ habitat       97     0.546     0.528       0.018           0.536        0.271         9
+
+=== P + K: macro AUC over (group, label) cells ===
+model                      congener   knn1   knn3  logreg  prevalence
+grouping         task                                                
+K_big_genus      diet         0.500  0.547  0.523   0.602         0.5
+                 foraging     0.500  0.537  0.538   0.605         0.5
+                 habitat      0.500  0.501  0.506   0.544         0.5
+                 nesting      0.500  0.530  0.499   0.428         0.5
+P_keep_relatives diet         0.743  0.698  0.761     NaN         0.5
+                 foraging     0.755  0.736  0.776     NaN         0.5
+                 habitat      0.607  0.579  0.624     NaN         0.5
+                 nesting      0.611  0.592  0.634     NaN         0.5
+P_no_relatives   diet           NaN  0.553  0.545     NaN         0.5
+                 foraging       NaN  0.540  0.544     NaN         0.5
+                 habitat        NaN  0.483  0.480     NaN         0.5
+                 nesting        NaN  0.498  0.495     NaN         0.5
+
+=== paired delta vs congener (AUC) ===
+model                       knn1   knn3  logreg  prevalence
+grouping         task                                      
+K_big_genus      diet      0.047  0.023   0.102       0.000
+                 foraging  0.037  0.038   0.105       0.000
+                 habitat   0.001  0.006   0.044       0.000
+                 nesting   0.030 -0.001  -0.072       0.000
+P_keep_relatives diet     -0.045  0.018     NaN      -0.243
+                 foraging -0.019  0.022     NaN      -0.255
+                 habitat  -0.027  0.017     NaN      -0.107
+                 nesting  -0.019  0.024     NaN      -0.111
+
+=== cells and wins ===
+        grouping     task      model  n_paired  wins
+     K_big_genus     diet       knn1      14.0   7.0
+     K_big_genus     diet       knn3      14.0   8.0
+     K_big_genus     diet     logreg      13.0   8.0
+     K_big_genus     diet prevalence      14.0   0.0
+     K_big_genus foraging       knn1      14.0   8.0
+     K_big_genus foraging       knn3      14.0   5.0
+     K_big_genus foraging     logreg      11.0   9.0
+     K_big_genus foraging prevalence      14.0   0.0
+     K_big_genus  habitat       knn1      36.0  12.0
+     K_big_genus  habitat       knn3      36.0  12.0
+     K_big_genus  habitat     logreg      32.0  19.0
+     K_big_genus  habitat prevalence      36.0   0.0
+     K_big_genus  nesting       knn1      15.0   7.0
+     K_big_genus  nesting       knn3      15.0   4.0
+     K_big_genus  nesting     logreg      14.0   3.0
+     K_big_genus  nesting prevalence      15.0   0.0
+P_keep_relatives     diet       knn1      29.0  10.0
+P_keep_relatives     diet       knn3      29.0  16.0
+P_keep_relatives     diet prevalence      29.0   2.0
+P_keep_relatives foraging       knn1      26.0  10.0
+P_keep_relatives foraging       knn3      26.0  15.0
+P_keep_relatives foraging prevalence      26.0   2.0
+P_keep_relatives  habitat       knn1      50.0  19.0
+P_keep_relatives  habitat       knn3      50.0  26.0
+P_keep_relatives  habitat prevalence      50.0  13.0
+P_keep_relatives  nesting       knn1      25.0   9.0
+P_keep_relatives  nesting       knn3      25.0  13.0
+P_keep_relatives  nesting prevalence      25.0   8.0
+saved C:\Users\Thibaud\Documents\epfl\MA1\Machine learning\and_project\results\groups\within_group_compare.png
+
+saved outputs to C:\Users\Thibaud\Documents\epfl\MA1\Machine learning\and_project\results\groups

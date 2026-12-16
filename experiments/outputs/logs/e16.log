@@ -1,0 +1,94 @@
+  diet seed 0 done
+  diet seed 1 done
+  diet seed 2 done
+diet saved in 165s
+  foraging seed 0 done
+  foraging seed 1 done
+  foraging seed 2 done
+foraging saved in 170s
+  nesting seed 0 done
+  nesting seed 1 done
+  nesting seed 2 done
+nesting saved in 146s
+  habitat seed 0 done
+  habitat seed 1 done
+  habitat seed 2 done
+habitat saved in 259s
+
+=== Mean elimination rank (9 = most important) ===
+task                             diet  foraging  habitat  nesting
+variant     feature                                              
+morpho      Eye_L_EL_rel         8.27      7.87     5.13     6.00
+            Head_L_HL_rel        7.00      7.60     5.67     3.20
+            Head_W_HW_rel        2.93      5.40     7.27     4.07
+            Mand_L_H_MLF_rel     8.00      3.87     5.67     7.60
+            Meta_Femur_L_ML_rel  4.80      5.53     3.93     5.07
+            Pronotal_W_PW_rel    3.87      3.80     2.53     5.27
+            Scape_L_SL_rel       2.47      2.20     3.33     5.00
+            eyeless              4.60      3.93     5.60     2.13
+            log_size             3.07      4.80     5.87     6.67
+morpho+tree Eye_L_EL_rel         4.87      8.13     5.67     4.73
+            Head_L_HL_rel        6.80      5.67     6.73     5.40
+            Head_W_HW_rel        3.27      5.27     4.80     2.20
+            Mand_L_H_MLF_rel     4.73      2.13     3.27     7.20
+            Meta_Femur_L_ML_rel  5.40      7.00     4.07     4.13
+            Pronotal_W_PW_rel    6.60      3.73     2.73     6.33
+            Scape_L_SL_rel       2.67      4.47     5.00     5.87
+            eyeless              3.27      5.47     5.20     2.67
+            log_size             7.40      3.13     7.53     6.47
+
+=== Share of folds in the top 3 ===
+task                             diet  foraging  habitat  nesting
+variant     feature                                              
+morpho      Eye_L_EL_rel         0.93      0.87     0.33     0.53
+            Head_L_HL_rel        0.67      0.73     0.47     0.07
+            Head_W_HW_rel        0.07      0.33     0.53     0.07
+            Mand_L_H_MLF_rel     1.00      0.20     0.47     0.80
+            Meta_Femur_L_ML_rel  0.13      0.40     0.13     0.33
+            Pronotal_W_PW_rel    0.07      0.07     0.07     0.27
+            Scape_L_SL_rel       0.00      0.00     0.13     0.33
+            eyeless              0.07      0.07     0.40     0.00
+            log_size             0.07      0.33     0.47     0.60
+morpho+tree Eye_L_EL_rel         0.20      0.93     0.33     0.20
+            Head_L_HL_rel        0.67      0.27     0.67     0.33
+            Head_W_HW_rel        0.07      0.33     0.27     0.00
+            Mand_L_H_MLF_rel     0.27      0.00     0.13     0.67
+            Meta_Femur_L_ML_rel  0.40      0.53     0.20     0.20
+            Pronotal_W_PW_rel    0.60      0.07     0.07     0.47
+            Scape_L_SL_rel       0.07      0.33     0.27     0.53
+            eyeless              0.07      0.47     0.33     0.00
+            log_size             0.67      0.07     0.73     0.60
+
+=== Share of folds in the selected set ===
+task                             diet  foraging  habitat  nesting
+variant     feature                                              
+morpho      Eye_L_EL_rel         1.00      1.00     0.73     0.60
+            Head_L_HL_rel        1.00      1.00     0.73     0.20
+            Head_W_HW_rel        0.40      0.67     0.87     0.40
+            Mand_L_H_MLF_rel     1.00      0.47     0.73     0.87
+            Meta_Femur_L_ML_rel  0.73      0.87     0.53     0.73
+            Pronotal_W_PW_rel    0.53      0.53     0.13     0.73
+            Scape_L_SL_rel       0.27      0.20     0.33     0.60
+            eyeless              0.73      0.67     0.80     0.07
+            log_size             0.27      0.47     0.67     0.87
+morpho+tree Eye_L_EL_rel         0.13      1.00     0.33     0.40
+            Head_L_HL_rel        0.33      0.60     0.53     0.60
+            Head_W_HW_rel        0.00      0.67     0.20     0.13
+            Mand_L_H_MLF_rel     0.20      0.07     0.13     0.73
+            Meta_Femur_L_ML_rel  0.40      0.73     0.13     0.27
+            Pronotal_W_PW_rel    0.47      0.40     0.07     0.80
+            Scape_L_SL_rel       0.07      0.40     0.27     0.73
+            eyeless              0.00      0.47     0.33     0.07
+            log_size             0.60      0.33     0.67     0.87
+
+=== Outer-test AUC: selected set vs all 9 traits ===
+                      auc_selected  auc_all9  delta
+variant     task                                   
+morpho      diet             0.650     0.656 -0.005
+            foraging         0.638     0.655 -0.017
+            habitat          0.493     0.519 -0.026
+            nesting          0.583     0.638 -0.055
+morpho+tree diet             0.729     0.743 -0.014
+            foraging         0.744     0.749 -0.005
+            habitat          0.526     0.532 -0.006
+            nesting          0.568     0.586 -0.018

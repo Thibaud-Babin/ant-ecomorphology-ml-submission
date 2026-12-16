@@ -1,0 +1,98 @@
+logreg m habitat 146s
+            auc  f1_tuned  f1_05  f1_floor
+task                                      
+diet      0.655     0.478  0.461     0.457
+foraging  0.643     0.391  0.374     0.320
+habitat   0.513     0.362  0.314     0.372
+nesting   0.640     0.501  0.479     0.474
+mean AUC 0.613
+task
+diet             {'C=3': 7, 'C=0.3': 4, 'C=1': 2, 'C=0.1': 2}
+foraging    {'C=0.01': 7, 'C=3': 4, 'C=0.3': 2, 'C=0.1': 1...
+habitat         {'C=3': 9, 'C=0.01': 4, 'C=1': 1, 'C=0.1': 1}
+nesting     {'C=0.03': 7, 'C=0.1': 4, 'C=0.3': 2, 'C=1': 1...
+Name: chosen, dtype: object
+logreg t25 habitat 159s
+            auc  f1_tuned  f1_05  f1_floor
+task                                      
+diet      0.726     0.538  0.563     0.457
+foraging  0.715     0.572  0.512     0.320
+habitat   0.523     0.352  0.306     0.372
+nesting   0.530     0.461  0.396     0.474
+mean AUC 0.624
+task
+diet        {'C=3': 5, 'C=1': 4, 'C=0.01': 3, 'C=0.3': 2, ...
+foraging    {'C=3': 5, 'C=0.01': 4, 'C=0.1': 2, 'C=0.03': ...
+habitat     {'C=0.01': 5, 'C=3': 3, 'C=1': 3, 'C=0.03': 2,...
+nesting     {'C=1': 5, 'C=3': 5, 'C=0.01': 3, 'C=0.03': 1,...
+Name: chosen, dtype: object
+knn mt25 habitat 84s
+            auc  f1_tuned  f1_05  f1_floor
+task                                      
+diet      0.736     0.587  0.418     0.457
+foraging  0.696     0.502  0.274     0.320
+habitat   0.531     0.359  0.140     0.372
+nesting   0.559     0.482  0.254     0.474
+mean AUC 0.631
+task
+diet        {'k=40': 11, 'k=10': 2, 'k=20': 1, 'k=5': 1}
+foraging    {'k=40': 10, 'k=5': 3, 'k=20': 1, 'k=10': 1}
+habitat                {'k=10': 9, 'k=20': 5, 'k=40': 1}
+nesting                {'k=40': 11, 'k=20': 3, 'k=5': 1}
+Name: chosen, dtype: object
+svm_rbf mt25 habitat 156s
+            auc  f1_tuned  f1_05  f1_floor
+task                                      
+diet      0.753     0.567  0.578     0.457
+foraging  0.729     0.540  0.515     0.320
+habitat   0.528     0.356  0.311     0.372
+nesting   0.583     0.465  0.430     0.474
+mean AUC 0.648
+task
+diet        {'C=0.3,g=0.01': 10, 'C=3,g=0.01': 3, 'C=1,g=0...
+foraging    {'C=1,g=0.01': 7, 'C=3,g=0.01': 6, 'C=0.3,g=0....
+habitat     {'C=1,g=0.01': 5, 'C=0.3,g=0.01': 4, 'C=1,g=sc...
+nesting                {'C=0.3,g=0.01': 14, 'C=1,g=scale': 1}
+Name: chosen, dtype: object
+l1logreg mt25 habitat 98s
+            auc  f1_tuned  f1_05  f1_floor
+task                                      
+diet      0.740     0.561  0.588     0.457
+foraging  0.731     0.564  0.549     0.320
+habitat   0.520     0.352  0.325     0.372
+nesting   0.596     0.468  0.444     0.474
+mean AUC 0.647
+task
+diet                     {'C=0.3': 6, 'C=0.1': 5, 'C=1': 4}
+foraging                             {'C=1': 9, 'C=0.3': 6}
+habitat     {'C=0.1': 6, 'C=1': 4, 'C=0.3': 3, 'C=0.03': 2}
+nesting                  {'C=0.3': 9, 'C=1': 3, 'C=0.1': 3}
+Name: chosen, dtype: object
+mlp mt25 habitat 1339s
+            auc  f1_tuned  f1_05  f1_floor
+task                                      
+diet      0.745     0.579  0.525     0.457
+foraging  0.737     0.529  0.450     0.320
+habitat   0.526     0.362  0.221     0.372
+nesting   0.552     0.463  0.321     0.474
+mean AUC 0.64
+task
+diet                      {'h=64,a=1.0': 10, 'h=16,a=1.0': 5}
+foraging                  {'h=64,a=1.0': 11, 'h=16,a=1.0': 4}
+habitat     {'h=16,a=0.01': 5, 'h=64,a=1.0': 5, 'h=16,a=1....
+nesting     {'h=64,a=1.0': 6, 'h=16,a=1.0': 5, 'h=16,a=0.0...
+Name: chosen, dtype: object
+rf mt25 habitat 1853s
+            auc  f1_tuned  f1_05  f1_floor
+task                                      
+diet      0.742     0.587  0.565     0.457
+foraging  0.707     0.536  0.468     0.320
+habitat   0.530     0.355  0.239     0.372
+nesting   0.548     0.469  0.313     0.474
+mean AUC 0.632
+task
+diet        {'leaf=2,mf=0.5': 11, 'leaf=2,mf=sqrt': 3, 'le...
+foraging    {'leaf=2,mf=0.5': 7, 'leaf=5,mf=0.5': 5, 'leaf...
+habitat     {'leaf=2,mf=0.5': 6, 'leaf=5,mf=0.5': 6, 'leaf...
+nesting     {'leaf=5,mf=0.5': 6, 'leaf=2,mf=0.5': 4, 'leaf...
+Name: chosen, dtype: object

@@ -1,0 +1,65 @@
+k,pcoa,scaling,features,task,auc,sd
+20,all species,per axis,tree only,diet,0.6960120874451133,0.005942019884657095
+20,all species,per axis,morph + tree,diet,0.7145611760171109,0.0061765220748906365
+20,all species,block (Haris),tree only,diet,0.7233160680034545,0.014862456649308983
+20,all species,block (Haris),morph + tree,diet,0.7401225466485898,0.01033176408759073
+20,train only,per axis,tree only,diet,0.7102592154696982,0.0207315653088508
+20,train only,per axis,morph + tree,diet,0.7353018395257896,0.009449337522145511
+20,train only,block (Haris),tree only,diet,0.7227444741279517,0.011038691561316575
+20,train only,block (Haris),morph + tree,diet,0.7392485431559717,0.006882931876970962
+25,all species,per axis,tree only,diet,0.6550222935683324,0.022797613025805553
+25,all species,per axis,morph + tree,diet,0.6880177863714,0.015654441361498943
+25,all species,block (Haris),tree only,diet,0.7223596869390175,0.01827794126751068
+25,all species,block (Haris),morph + tree,diet,0.7429972835630082,0.011553676653541569
+25,train only,per axis,tree only,diet,0.7294662941619398,0.02531349291653859
+25,train only,per axis,morph + tree,diet,0.7428368181253053,0.021628934219332704
+25,train only,block (Haris),tree only,diet,0.7255426988704815,0.019985158478565947
+25,train only,block (Haris),morph + tree,diet,0.7432280361215996,0.008830271348404898
+20,all species,per axis,tree only,nesting,0.48046644086832924,0.02272421294860965
+20,all species,per axis,morph + tree,nesting,0.5324867228014606,0.02212175537700272
+20,all species,block (Haris),tree only,nesting,0.5228176023172404,0.011264993704899848
+20,all species,block (Haris),morph + tree,nesting,0.5954710961457212,0.003535316933290218
+20,train only,per axis,tree only,nesting,0.5367954406575516,0.004115630937633043
+20,train only,per axis,morph + tree,nesting,0.5906505486108828,0.006574138420471124
+20,train only,block (Haris),tree only,nesting,0.5452422963135692,0.003604110002604229
+20,train only,block (Haris),morph + tree,nesting,0.6116055351962175,0.008998068079290556
+25,all species,per axis,tree only,nesting,0.49357691453493424,0.017695876535689405
+25,all species,per axis,morph + tree,nesting,0.5274130328616332,0.022832852377056543
+25,all species,block (Haris),tree only,nesting,0.532080125469934,0.0036292785107123774
+25,all species,block (Haris),morph + tree,nesting,0.5948044158571368,0.0016217145744779119
+25,train only,per axis,tree only,nesting,0.5343957005319027,0.015622052098117007
+25,train only,per axis,morph + tree,nesting,0.5860794095254912,0.00845260554912214
+25,train only,block (Haris),tree only,nesting,0.544297781056308,0.013196144066369299
+25,train only,block (Haris),morph + tree,nesting,0.6086201513348382,0.009777442026155384
+20,all species,per axis,tree only,foraging,0.7177170972381096,0.005499898632040063
+20,all species,per axis,morph + tree,foraging,0.7302614345092412,0.008874683781466766
+20,all species,block (Haris),tree only,foraging,0.7421651841312119,0.013389244795648724
+20,all species,block (Haris),morph + tree,foraging,0.748204645289711,0.008499414234207251
+20,train only,per axis,tree only,foraging,0.7067546029406335,0.007625923468772743
+20,train only,per axis,morph + tree,foraging,0.7393374787412292,0.008688018129642254
+20,train only,block (Haris),tree only,foraging,0.7200894832241231,0.013954698825586274
+20,train only,block (Haris),morph + tree,foraging,0.7399962828440073,0.008677719687999559
+25,all species,per axis,tree only,foraging,0.6795968666983926,0.025390997813727126
+25,all species,per axis,morph + tree,foraging,0.6943531504910726,0.032339426579292375
+25,all species,block (Haris),tree only,foraging,0.7311002441609696,0.017440657107424196
+25,all species,block (Haris),morph + tree,foraging,0.7471807021214941,0.010673615218129347
+25,train only,per axis,tree only,foraging,0.7202733798958224,0.009910637249739533
+25,train only,per axis,morph + tree,foraging,0.7492444908716545,0.009754585418279433
+25,train only,block (Haris),tree only,foraging,0.7190695163437616,0.015925289082777096
+25,train only,block (Haris),morph + tree,foraging,0.7450618743574307,0.008904555152067076
+20,all species,per axis,tree only,habitat,0.4997798254637591,0.02838905851296731
+20,all species,per axis,morph + tree,habitat,0.5056053584591255,0.02603770013618631
+20,all species,block (Haris),tree only,habitat,0.5212975417107032,0.02510533922338514
+20,all species,block (Haris),morph + tree,habitat,0.520486748380009,0.02131634069491394
+20,train only,per axis,tree only,habitat,0.5221931703293375,0.027122257204931555
+20,train only,per axis,morph + tree,habitat,0.5252003771536915,0.02339178826068569
+20,train only,block (Haris),tree only,habitat,0.5229086197023577,0.01939826246368487
+20,train only,block (Haris),morph + tree,habitat,0.5284424955169579,0.0183793041685143
+25,all species,per axis,tree only,habitat,0.5177667701746279,0.026370848532737665
+25,all species,per axis,morph + tree,habitat,0.5238442630935475,0.026687335374155536
+25,all species,block (Haris),tree only,habitat,0.5178581640702994,0.021177331554240123
+25,all species,block (Haris),morph + tree,habitat,0.5285437548431142,0.019751528483493975
+25,train only,per axis,tree only,habitat,0.5252553539262445,0.0292243048483589
+25,train only,per axis,morph + tree,habitat,0.5315471173793297,0.024407353457090077
+25,train only,block (Haris),tree only,habitat,0.5281222683246899,0.022191465081179067
+25,train only,block (Haris),morph + tree,habitat,0.5349214999045843,0.01681112066747775

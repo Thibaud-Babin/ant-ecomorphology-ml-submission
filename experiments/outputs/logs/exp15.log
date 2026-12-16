@@ -1,0 +1,12 @@
+both-labels: n=338, prevalence {'closed': 0.85, 'open': 0.47}
+  morph                  0.593 ± 0.013
+  tree (25 train-only)   0.551 ± 0.023
+  morph + tree           0.577 ± 0.020
+  relatives              0.594 ± 0.009
+  morph + relatives      0.602 ± 0.029
+strict: n=232, prevalence {'closed': 0.78, 'open': 0.22}
+  morph                  0.639 ± 0.021
+  tree (25 train-only)   0.611 ± 0.030
+  morph + tree           0.608 ± 0.022
+  relatives              0.524 ± 0.028
+  morph + relatives      0.634 ± 0.026

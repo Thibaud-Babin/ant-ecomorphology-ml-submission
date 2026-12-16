@@ -1,0 +1,76 @@
+mean AUC per model (genus CV):
+task            diet  foraging  habitat  nesting   mean
+name                                                   
+logreg:mt25    0.748     0.742    0.522    0.597  0.652
+svm_rbf:mt25   0.753     0.729    0.528    0.583  0.648
+l1logreg:mt25  0.740     0.731    0.520    0.596  0.647
+xgb:mt25       0.737     0.736    0.546    0.543  0.641
+mlp:mt25       0.745     0.737    0.526    0.552  0.640
+rf:mt25        0.742     0.707    0.530    0.548  0.632
+knn:mt25       0.736     0.696    0.531    0.559  0.631
+logreg:t25     0.726     0.715    0.523    0.530  0.624
+nn5:tree       0.715     0.701    0.541    0.533  0.623
+logreg:m       0.655     0.643    0.513    0.640  0.613
+
+logreg:mt25 vs knn:mt25
+  diet      diff +0.012  corrected p = 0.621  (naive p = 0.287)
+  nesting   diff +0.038  corrected p = 0.147  (naive p = 0.005)
+  foraging  diff +0.047  corrected p = 0.053  (naive p = 0.000)
+  habitat   diff -0.009  corrected p = 0.573  (naive p = 0.227)
+  ALL       diff +0.022  corrected p = 0.158  (naive p = 0.006)
+
+logreg:mt25 vs l1logreg:mt25
+  diet      diff +0.008  corrected p = 0.565  (naive p = 0.218)
+  nesting   diff +0.001  corrected p = 0.915  (naive p = 0.815)
+  foraging  diff +0.012  corrected p = 0.599  (naive p = 0.262)
+  habitat   diff +0.002  corrected p = 0.914  (naive p = 0.814)
+  ALL       diff +0.006  corrected p = 0.428  (naive p = 0.097)
+
+logreg:mt25 vs logreg:m
+  diet      diff +0.094  corrected p = 0.025  (naive p = 0.000)
+  nesting   diff -0.043  corrected p = 0.196  (naive p = 0.010)
+  foraging  diff +0.099  corrected p = 0.035  (naive p = 0.000)
+  habitat   diff +0.009  corrected p = 0.730  (naive p = 0.455)
+  ALL       diff +0.040  corrected p = 0.079  (naive p = 0.001)
+
+logreg:mt25 vs logreg:t25
+  diet      diff +0.022  corrected p = 0.216  (naive p = 0.013)
+  nesting   diff +0.066  corrected p = 0.027  (naive p = 0.000)
+  foraging  diff +0.028  corrected p = 0.299  (naive p = 0.034)
+  habitat   diff -0.002  corrected p = 0.866  (naive p = 0.712)
+  ALL       diff +0.029  corrected p = 0.016  (naive p = 0.000)
+
+logreg:mt25 vs mlp:mt25
+  diet      diff +0.003  corrected p = 0.855  (naive p = 0.690)
+  nesting   diff +0.045  corrected p = 0.068  (naive p = 0.001)
+  foraging  diff +0.005  corrected p = 0.736  (naive p = 0.467)
+  habitat   diff -0.004  corrected p = 0.820  (naive p = 0.621)
+  ALL       diff +0.012  corrected p = 0.318  (naive p = 0.040)
+
+logreg:mt25 vs nn5:tree
+  diet      diff +0.033  corrected p = 0.107  (naive p = 0.002)
+  nesting   diff +0.063  corrected p = 0.092  (naive p = 0.001)
+  foraging  diff +0.042  corrected p = 0.048  (naive p = 0.000)
+  habitat   diff -0.020  corrected p = 0.091  (naive p = 0.001)
+  ALL       diff +0.030  corrected p = 0.024  (naive p = 0.000)
+
+logreg:mt25 vs rf:mt25
+  diet      diff +0.007  corrected p = 0.719  (naive p = 0.434)
+  nesting   diff +0.049  corrected p = 0.053  (naive p = 0.000)
+  foraging  diff +0.035  corrected p = 0.182  (naive p = 0.009)
+  habitat   diff -0.009  corrected p = 0.671  (naive p = 0.360)
+  ALL       diff +0.021  corrected p = 0.103  (naive p = 0.002)
+
+logreg:mt25 vs svm_rbf:mt25
+  diet      diff -0.005  corrected p = 0.551  (naive p = 0.202)
+  nesting   diff +0.014  corrected p = 0.218  (naive p = 0.014)
+  foraging  diff +0.013  corrected p = 0.516  (naive p = 0.169)
+  habitat   diff -0.006  corrected p = 0.611  (naive p = 0.274)
+  ALL       diff +0.004  corrected p = 0.591  (naive p = 0.249)
+
+logreg:mt25 vs xgb:mt25
+  diet      diff +0.011  corrected p = 0.509  (naive p = 0.160)
+  nesting   diff +0.054  corrected p = 0.021  (naive p = 0.000)
+  foraging  diff +0.006  corrected p = 0.774  (naive p = 0.534)
+  habitat   diff -0.025  corrected p = 0.207  (naive p = 0.012)
+  ALL       diff +0.012  corrected p = 0.241  (naive p = 0.018)

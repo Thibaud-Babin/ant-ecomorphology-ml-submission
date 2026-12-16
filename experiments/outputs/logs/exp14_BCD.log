@@ -1,0 +1,42 @@
+
+=== B_tree_axes ===
+task                                        diet  nesting  foraging  habitat   mean
+k  pcoa        scaling       features                                              
+20 all species per axis      tree only     0.696    0.480     0.718    0.500  0.598
+                             morph + tree  0.715    0.532     0.730    0.506  0.621
+               block (Haris) tree only     0.723    0.523     0.742    0.521  0.627
+                             morph + tree  0.740    0.595     0.748    0.520  0.651
+   train only  per axis      tree only     0.710    0.537     0.707    0.522  0.619
+                             morph + tree  0.735    0.591     0.739    0.525  0.648
+               block (Haris) tree only     0.723    0.545     0.720    0.523  0.628
+                             morph + tree  0.739    0.612     0.740    0.528  0.655
+25 all species per axis      tree only     0.655    0.494     0.680    0.518  0.586
+                             morph + tree  0.688    0.527     0.694    0.524  0.608
+               block (Haris) tree only     0.722    0.532     0.731    0.518  0.626
+                             morph + tree  0.743    0.595     0.747    0.529  0.653
+   train only  per axis      tree only     0.729    0.534     0.720    0.525  0.627
+                             morph + tree  0.743    0.586     0.749    0.532  0.652
+               block (Haris) tree only     0.726    0.544     0.719    0.528  0.629
+                             morph + tree  0.743    0.609     0.745    0.535  0.658
+prevalence: {'3 groups (forest/open/anthro)': {'forest': 0.84, 'open': 0.56, 'anthropogenic': 0.32}, 'forest vs not': {'forest': 0.84, 'not_forest': 0.16}, 'generalist (>=3 habitats)': {'generalist': 0.39, 'spec': 0.61}}
+
+=== C_habitat_groups ===
+task                  3 groups (forest/open/anthro)  forest vs not  generalist (>=3 habitats)   mean
+features                                                                                            
+morph                                         0.577          0.612                      0.491  0.560
+tree (25 train-only)                          0.534          0.545                      0.428  0.502
+morph + tree                                  0.548          0.580                      0.435  0.521
+relatives                                     0.551          0.470                      0.501  0.507
+morph + relatives                             0.586          0.610                      0.507  0.568
+
+=== D_110_species ===
+task                    diet  nesting  foraging  habitat   mean
+features                                                       
+9 traits               0.658    0.581     0.674    0.551  0.616
+20 traits              0.721    0.584     0.675    0.528  0.627
+tree (25 train-only)   0.714    0.583     0.713    0.531  0.635
+9 traits + tree        0.713    0.584     0.732    0.527  0.639
+20 traits + tree       0.725    0.574     0.687    0.522  0.627
+relatives              0.660    0.520     0.615    0.601  0.599
+9 traits + relatives   0.684    0.546     0.681    0.603  0.628
+20 traits + relatives  0.710    0.568     0.659    0.576  0.628

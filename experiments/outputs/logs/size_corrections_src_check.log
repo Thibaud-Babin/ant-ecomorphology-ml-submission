@@ -1,0 +1,27 @@
+['logreg']
+models: ['logreg']
+diet: 343 species, 6 labels, multilabel
+nesting: 341 species, 5 labels, multilabel
+foraging: 339 species, 6 labels, multilabel
+habitat: 342 species, 10 labels, multilabel
+ratio {} {'diet': 0.646, 'foraging': 0.68, 'habitat': 0.514, 'nesting': 0.637} mean 0.619 ['macro_auc']
+models: ['logreg']
+diet: 343 species, 6 labels, multilabel
+nesting: 341 species, 5 labels, multilabel
+foraging: 339 species, 6 labels, multilabel
+habitat: 342 species, 10 labels, multilabel
+GM {} {'diet': 0.656, 'foraging': 0.665, 'habitat': 0.504, 'nesting': 0.624} mean 0.612 ['macro_auc']
+models: ['logreg']
+diet: 343 species, 6 labels, multilabel
+nesting: 341 species, 5 labels, multilabel
+foraging: 339 species, 6 labels, multilabel
+habitat: 342 species, 10 labels, multilabel
+raw {} {'diet': 0.636, 'foraging': 0.651, 'habitat': 0.52, 'nesting': 0.625} mean 0.608 ['macro_auc']
+models: ['logreg']
+diet: 343 species, 6 labels, multilabel
+nesting: 341 species, 5 labels, multilabel
+foraging: 339 species, 6 labels, multilabel
+habitat: 342 species, 10 labels, multilabel
+raw {'size_residuals': True} {'diet': 0.64, 'foraging': 0.664, 'habitat': 0.521, 'nesting': 0.632} mean 0.614 ['macro_auc']
+
+[exited with code 0]

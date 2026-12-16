@@ -1,0 +1,26 @@
+232 species | morph+relatives 0.634 | relatives only 0.525 | morph only 0.639 | gain +0.109
+  10 clades: 100/200 (18s)
+  10 clades: 200/200 (35s)
+  20 clades: 100/1000 (55s)
+  20 clades: 200/1000 (76s)
+  20 clades: 300/1000 (95s)
+  20 clades: 400/1000 (115s)
+  20 clades: 500/1000 (135s)
+  20 clades: 600/1000 (154s)
+  20 clades: 700/1000 (173s)
+  20 clades: 800/1000 (192s)
+  20 clades: 900/1000 (211s)
+  20 clades: 1000/1000 (230s)
+  40 clades: 100/200 (250s)
+  40 clades: 200/200 (270s)
+
+10 clades: observed 0.634 | relatives only 0.525 | gain +0.109
+  null mean 0.527 sd 0.053 | 2/200 permutations >= observed | p = 0.0149
+
+20 clades: observed 0.634 | relatives only 0.525 | gain +0.109
+  null mean 0.560 sd 0.051 | 69/1000 permutations >= observed | p = 0.0699
+
+40 clades: observed 0.634 | relatives only 0.525 | gain +0.109
+  null mean 0.557 sd 0.049 | 9/200 permutations >= observed | p = 0.0498
+
+saved to C:\Users\riri9\Desktop\MA1\Machine Learning\ant-ecomorphology-ml\experiments\outputs (270s)

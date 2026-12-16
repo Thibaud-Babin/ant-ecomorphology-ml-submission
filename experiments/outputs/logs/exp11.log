@@ -1,0 +1,101 @@
+diet
+nesting
+foraging
+habitat
+
+=== coefficients whose 95% CI excludes 0 | morph only | 60 of 243 ===
+    task label               trait  coef    lo    hi
+    diet    Fg       Head_L_HL_rel -2.02 -3.79 -1.05
+    diet  ApEx        Eye_L_EL_rel  1.20  0.68  2.11
+    diet    Fg    Mand_L_H_MLF_rel  1.03  0.18  1.83
+    diet    Fg             eyeless -0.90 -1.63 -0.14
+    diet    Om        Eye_L_EL_rel  0.89  0.32  1.64
+    diet    Gr Meta_Femur_L_ML_rel  0.88  0.42  1.42
+    diet    Pr        Eye_L_EL_rel -0.86 -1.66 -0.28
+    diet    Pr   Pronotal_W_PW_rel -0.78 -1.33 -0.12
+    diet    Om    Mand_L_H_MLF_rel -0.74 -1.16 -0.16
+    diet    Pr       Head_L_HL_rel  0.50  0.05  1.28
+    diet    Sc            log_size -0.48 -0.99 -0.22
+    diet  ApEx    Mand_L_H_MLF_rel -0.45 -0.86 -0.08
+    diet    Gr             eyeless -0.43 -1.07 -0.05
+    diet    Pr             eyeless  0.24  0.02  0.56
+    diet    Om             eyeless -0.22 -0.55 -0.02
+foraging    AA        Eye_L_EL_rel -2.12 -3.62 -0.89
+foraging    FG       Head_L_HL_rel -1.75 -3.74 -0.97
+foraging    AA   Pronotal_W_PW_rel -1.53 -2.30 -0.42
+foraging    GH       Head_W_HW_rel -1.48 -2.70 -0.49
+foraging    AA Meta_Femur_L_ML_rel  1.32  0.00  2.12
+foraging    MR       Head_W_HW_rel  1.08  0.50  1.77
+foraging    FG    Mand_L_H_MLF_rel  1.04  0.06  1.94
+foraging    MR       Head_L_HL_rel -0.85 -1.44 -0.29
+foraging    GH        Eye_L_EL_rel -0.84 -2.90 -0.13
+foraging    GH       Head_L_HL_rel  0.79  0.10  2.04
+foraging    FG             eyeless -0.79 -1.47 -0.04
+foraging    GH Meta_Femur_L_ML_rel  0.67  0.19  1.49
+foraging    MR            log_size -0.63 -1.08 -0.25
+foraging    HT    Mand_L_H_MLF_rel -0.44 -1.04 -0.06
+foraging    SF Meta_Femur_L_ML_rel -0.41 -0.85 -0.03
+foraging    MR             eyeless -0.37 -0.75 -0.03
+ habitat    TF       Head_W_HW_rel -1.12 -1.79 -0.67
+ habitat    TF       Head_L_HL_rel  1.06  0.55  1.72
+ habitat    UA            log_size -0.67 -1.13 -0.41
+ habitat    AA             eyeless -0.66 -1.09 -0.15
+ habitat    CO        Eye_L_EL_rel  0.65  0.00  1.82
+ habitat    RF        Eye_L_EL_rel -0.65 -1.56 -0.21
+ habitat    SH        Eye_L_EL_rel  0.62  0.19  1.37
+ habitat    RF       Head_L_HL_rel -0.61 -1.24 -0.07
+ habitat    UA             eyeless -0.49 -0.99 -0.05
+ habitat    RF            log_size -0.48 -1.00 -0.08
+ habitat    AA      Scape_L_SL_rel  0.48  0.15  0.84
+ habitat    CO            log_size -0.38 -0.94 -0.03
+ habitat    UA    Mand_L_H_MLF_rel -0.33 -0.72 -0.01
+ habitat    CO             eyeless -0.29 -0.70 -0.01
+ habitat    GR Meta_Femur_L_ML_rel  0.25  0.00  0.69
+ nesting   CAN    Mand_L_H_MLF_rel -0.94 -1.59 -0.50
+ nesting   TAL       Head_W_HW_rel -0.83 -1.45 -0.37
+ nesting   LIT       Head_L_HL_rel -0.79 -1.39 -0.23
+ nesting   LIT            log_size -0.77 -1.33 -0.36
+ nesting   LIT        Eye_L_EL_rel -0.76 -1.38 -0.27
+ nesting   UND        Eye_L_EL_rel -0.72 -1.23 -0.18
+ nesting   CAN        Eye_L_EL_rel  0.68  0.15  1.41
+ nesting   LIT      Scape_L_SL_rel  0.66  0.26  1.27
+ nesting   UND Meta_Femur_L_ML_rel  0.57  0.27  0.96
+ nesting   TAL   Pronotal_W_PW_rel  0.54  0.11  1.06
+ nesting   GRO      Scape_L_SL_rel  0.45  0.08  0.90
+ nesting   GRO   Pronotal_W_PW_rel -0.44 -0.91 -0.12
+ nesting   UND    Mand_L_H_MLF_rel  0.41  0.06  0.76
+ nesting   CAN             eyeless -0.28 -0.57 -0.02
+
+=== coefficients whose 95% CI excludes 0 | morph + tree | 31 of 243 ===
+    task label               trait  coef    lo    hi
+    diet    Fg       Head_L_HL_rel -1.83 -2.41 -0.24
+    diet    Pr   Pronotal_W_PW_rel -1.26 -1.89 -0.41
+    diet    Gr Meta_Femur_L_ML_rel  0.98  0.42  1.62
+    diet    Sc            log_size -0.72 -1.52 -0.32
+    diet    Pr             eyeless  0.43  0.06  0.97
+    diet    Om             eyeless -0.28 -0.71 -0.01
+foraging    GH        Eye_L_EL_rel -1.42 -2.87 -0.16
+foraging    SF        Eye_L_EL_rel  1.15  0.56  1.69
+foraging    MR       Head_L_HL_rel -1.05 -1.82 -0.20
+foraging    GH Meta_Femur_L_ML_rel  1.03  0.11  2.39
+ habitat    CO            log_size -1.22 -2.11 -0.48
+ habitat    CO   Pronotal_W_PW_rel -0.98 -2.09 -0.29
+ habitat    SH        Eye_L_EL_rel  0.88  0.17  1.63
+ habitat    TF       Head_L_HL_rel  0.85  0.26  1.43
+ habitat    RF       Head_L_HL_rel -0.73 -1.53 -0.22
+ habitat    AA             eyeless -0.55 -1.00 -0.01
+ habitat    RF      Scape_L_SL_rel  0.46  0.07  0.96
+ habitat    UA Meta_Femur_L_ML_rel  0.45  0.07  0.96
+ habitat    UA             eyeless -0.44 -0.82 -0.02
+ habitat    UA    Mand_L_H_MLF_rel -0.43 -1.01 -0.22
+ habitat    RZ    Mand_L_H_MLF_rel -0.40 -0.98 -0.02
+ habitat    GR Meta_Femur_L_ML_rel  0.39  0.17  0.87
+ habitat    CO             eyeless -0.23 -0.68 -0.01
+ nesting   LIT       Head_L_HL_rel -1.09 -2.08 -0.12
+ nesting   LIT            log_size -0.94 -1.87 -0.27
+ nesting   LIT      Scape_L_SL_rel  0.89  0.32  1.73
+ nesting   GRO   Pronotal_W_PW_rel -0.65 -1.26 -0.02
+ nesting   CAN    Mand_L_H_MLF_rel -0.63 -1.22 -0.31
+ nesting   UND Meta_Femur_L_ML_rel  0.47  0.07  0.95
+ nesting   UND    Mand_L_H_MLF_rel  0.36  0.01  0.85
+ nesting   CAN             eyeless -0.26 -0.68 -0.02

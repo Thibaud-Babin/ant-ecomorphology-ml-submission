@@ -1,0 +1,459 @@
+\documentclass[10pt,conference,compsocconf]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+% Images resolve whether LaTeX runs from report/ (local) or from the repo root (Overleaf sync)
+\graphicspath{{./}{report/}}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[normalem]{ulem}
+\usepackage{hyperref}
+\usepackage{subcaption}
+\hypersetup{colorlinks=true, linkcolor=blue!50!black, citecolor=blue!50!black, urlcolor=blue!50!black,
+  pdftitle={Does body shape predict ant ecology beyond relatedness?},
+  pdfauthor={Thibaud Babin, Haris Aouini, Sacha Magnollay}}
+
+% Visible placeholder for what is still to write. Remove before submission:
+% grep -n "\\todo" report.tex must return nothing.
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\begin{document}
+\title{Does Body Shape Predict Ant Ecology Beyond Relatedness?\\
+A Phylogeny-Aware Machine Learning Evaluation}
+
+\author{
+  Thibaud Babin, Haris Aouini, Sacha Magnollay\\
+  \textit{CS-433 Machine Learning, EPFL, Switzerland}\\
+  \{thibaud.babin, haris.aouini, sacha.magnollay\}@epfl.ch
+}
+
+\maketitle
+
+% ==============================================================================
+\begin{abstract}
+Closely related species share both their body shape and their way of life, so a
+model that predicts ant ecology from morphology can score well simply by recognising
+relatives. We predict diet, nesting, foraging behaviour and habitat for 343 ant species
+from 9 worker measurements and a phylogeny, with an evaluation designed to remove this
+shortcut: cross-validation that holds out whole genera, phylogenetic coordinates fitted
+on training species only, a nearest-relatives baseline and corrected significance tests.
+Nesting is the one category that morphology predicts beyond relatedness (AUC 0.64 vs
+0.53 for the phylogeny; Holm-corrected permutation $p = 0.025$), and it keeps doing so for species
+with no close relative in the training set. Diet and foraging are mostly inherited:
+the phylogeny alone does better, and morphology adds little to it. Habitat is
+unpredictable unless grouped into closed vs open. Model choice barely matters, but the
+validation protocol does: under the same protocol, the 77--85\% accuracy reported by a
+previous study falls to 41--63\%.
+\end{abstract}
+
+% ==============================================================================
+\section{Introduction}
+
+Ecomorphology studies how the shape of an organism reflects the way it lives.
+Trait-based approaches help us understand how ecology shapes morphology, which is
+critical for predicting responses to environmental change, and they have been widely
+used for ants \cite{Gibb2015, Sosiak2021}. Sosiak and Barden~\cite{Sosiak2021} reported that a random
+forest on 17 worker measurements predicts the ecology of 169 species with 77--85\%
+accuracy. Closely related species, however, share both their shape and their ecology
+by common descent, so a model can score well by recognising relatives rather than by
+reading body shape.
+
+We ask whether worker morphology predicts ecology \emph{beyond} what relatedness
+explains. We use 343 species (twice as many as \cite{Sosiak2021}) with 9 measurements
+and a phylogeny, and four multi-label ecological categories: diet, nesting type,
+foraging behaviour and habitat. Our contributions are:
+(i) an evaluation protocol that prevents relatives from leaking between training and
+test sets (genus-held-out cross-validation, phylogenetic features fitted on training
+species only, baselines and corrected significance tests);
+(ii) a comparison of morphology, phylogeny and both, which shows that nesting follows
+body shape beyond relatedness while diet and foraging mostly follow ancestry; and
+(iii) a re-analysis of \cite{Sosiak2021} showing that their accuracy drops sharply
+under the same protocol.
+
+% ==============================================================================
+\section{Data and Methods}
+
+\subsection{Data}
+The host lab (UNIL, Department of Ecology and Evolution) measured workers on AntWeb
+specimen images and compiled ecological categories from AntWiki and other sources.
+The dataset is unpublished, so it is not included in our repository; it is available
+from the host lab on request. It has one row per species: 9 worker measurements for 343 species in 90 genera (39 genera with a single species),
+a phylogenetic distance matrix covering all species, and ecological categories. Each
+species can carry several labels per category (Appendix~\ref{app:labels}), so each
+category is a multi-label problem. Labels carried by fewer than 10 species are removed (boreal forest, tundra, nomadic
+nesting, raids), and the rare extrafloral-nectar diet is merged with aphid-tending
+into one sugar-feeding label. Classes are unbalanced: in
+foraging, three of the seven labels account for 84\% of assignments.
+For habitat, we also follow the host lab's suggestion and group biomes into closed
+(rainforest, tropical dry and temperate forest) and open (grassland, scrubland,
+desert), excluding riparian, coastal and human-modified habitats. The main analysis
+keeps the 232 species found in only one of the two groups (78\% closed).
+
+\subsection{Features}
+\paragraph{Morphology}
+Total length is missing for 106 species and is dropped; Weber's length, a standard
+measure of ant body size \cite{Geraghty2007}, is complete. Eight eyeless species have
+eye length 0: we add an \emph{eyeless} indicator and replace the zero by half the
+smallest non-zero value. All measurements are log-transformed, as is standard in
+morphometrics. We compare raw log measurements with three size corrections:
+Weber's length ratios ($\log x - \log \mathrm{WL}$, keeping $\log \mathrm{WL}$ as a
+separate size feature), Mosimann's geometric-mean ratios \cite{Mosimann1970,
+Jungers1995}, and allometric residuals of a regression on $\log \mathrm{WL}$
+\cite{Klingenberg2016}. Size corrections reduce correlations between features
+(Appendix~\ref{app:figs}). Standardisation and the allometric regression are fitted on
+the training folds only.
+
+\paragraph{Phylogeny}
+The phylogeny enters the models as coordinates. Principal coordinates analysis (PCoA)
+\cite{Gower1966} of the patristic distances is fitted on the training species of each
+fold, keeping 25 axes, and test species are projected onto these axes with Gower's
+add-a-point formula \cite{Gower1968}. No preprocessing step therefore sees the test
+species. Fitting the PCoA on all species uses no labels, but with per-axis
+standardisation it creates extreme coordinates for held-out genera (mean AUC 0.608
+instead of 0.652).
+
+\subsection{Evaluation}
+\paragraph{Cross-validation}
+We use 5-fold cross-validation repeated with 3 seeds. Folds are grouped by genus, so
+no genus appears in both the training and test sets \cite{Roberts2017}; random folds
+are reported only to measure how much they inflate scores.
+\paragraph{Metrics}
+The primary metric is the ROC AUC, the probability that a random positive species is
+scored above a random negative one. It needs no threshold, is insensitive to class
+balance, and equals 0.5 for a random model. It is computed per label within each test
+fold, then averaged over labels and folds: pooling predictions across folds mixes
+differently calibrated models and biases a random model down to 0.36. We also report
+macro-F1, compared with the F1 of predicting every label as present.
+\paragraph{Baselines and tests}
+Every model is compared with a dummy classifier and with a \emph{nearest-relatives}
+baseline that predicts the label frequencies of the 5 phylogenetically closest
+training species. Differences are tested with the Nadeau--Bengio corrected paired
+$t$-test over the 15 folds \cite{Nadeau2003}, since folds share training data.
+To test whether morphology adds information beyond relatedness, we shuffle
+morphology within clades (200 permutations) and compare the gain of
+\emph{morphology + nearest relatives} over \emph{nearest relatives} with this null;
+the resulting $p$-values are Holm-corrected over the five categories tested.
+
+\subsection{Models}
+The main model is $L_2$-regularised logistic regression, one per label, with the
+regularisation strength chosen by inner genus-grouped cross-validation. We also compare
+$L_1$ logistic regression, an RBF SVM, $k$-nearest neighbours, a one-hidden-layer MLP,
+a random forest and XGBoost \cite{Chen2016}, all implemented with scikit-learn
+\cite{Pedregosa2011}. Trait importance is assessed by backward elimination, nested in
+the outer cross-validation, and its stability over 20 random subsets of genera.
+
+% ==============================================================================
+\section{Results}
+
+\subsection{Morphology versus phylogeny}
+
+\begin{table}[t]
+\centering
+\caption{Mean AUC under genus-held-out CV (5 folds $\times$ 3 seeds). Logistic
+regression; tree = 25 train-only PCoA axes. Best per column in bold.}
+\label{tab:main}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+Features & Diet & Forag. & Nest. & Habitat & Mean \\
+\midrule
+Dummy                 & 0.50 & 0.50 & 0.50 & 0.50 & 0.50 \\
+5 nearest relatives   & 0.715 & 0.701 & 0.541 & \textbf{0.533} & 0.623 \\
+Morphology            & 0.655 & 0.643 & \textbf{0.640} & 0.513 & 0.613 \\
+Tree                  & 0.726 & 0.715 & 0.530 & 0.523 & 0.624 \\
+Morphology + tree     & \textbf{0.748} & \textbf{0.742} & 0.597 & 0.522 & \textbf{0.652} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:main} shows two opposite patterns. For diet and foraging, the tree
+alone beats morphology alone by about 0.07 AUC, and adding morphology to it brings
+only $+0.02$--$0.03$ (not significant). For nesting, morphology alone is the best
+predictor (0.640) while the tree and the nearest relatives are close to chance.
+The permutation test confirms it: morphology adds $+0.10$ AUC to the nearest
+relatives for nesting, against $+0.01$ for diet and foraging. With morphology shuffled
+within 20 clades of the tree, the nesting gain is significant ($p = 0.005$, 200
+permutations; $p = 0.025$ after Holm correction over the five categories tested, and
+$p = 0.016$ with 10 or 40 clades). Shuffling morphology within genera instead leaves
+the gain intact ($p = 0.29$, 20 permutations): the
+information lies in differences between genera of the same clade, not between congeners. Species that nest in leaf litter or in the soil
+resemble each other across distant lineages, which suggests convergent adaptation.
+With the detailed biomes, habitat is unpredictable for every feature set (AUC
+$\approx 0.52$). Grouped into closed vs open habitats, morphology reaches 0.639 against
+0.525 for the nearest relatives, but the gain over relatedness ($+0.11$) is not
+significant ($p = 0.07$ with 20 clades, $0.28$ after Holm correction).
+
+Random folds inflate scores, mostly for relatedness: $+0.13$ AUC for the tree and for
+the nearest relatives, $+0.11$ for morphology + tree, against $+0.06$ for morphology
+alone.
+
+\subsection{Distance to the nearest relative}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{Images/distance.png}
+  \caption{AUC as a function of the distance between a test species and its closest
+  training species (random and genus-held-out folds pooled, 3 seeds; every bin scored
+  on the same labels). The rightmost bin holds about 20 distinct species.}
+  \label{fig:distance}
+\end{figure}
+
+Figure~\ref{fig:distance} sorts test species by the distance to their closest training
+relative. For nesting, the tree and the nearest relatives lose all predictive value
+with distance (0.69 below 20\,Myr, 0.47 between 70 and 100\,Myr), while morphology
+stays between 0.60 and 0.69: for isolated lineages, morphology is the only usable
+signal. For diet, relatedness dominates up to about 70\,Myr (0.79 vs 0.67), then the
+gap closes. Restricting the analysis to genus-held-out folds, which removes the
+confound between distance and fold type, gives the same pattern (nesting, farthest
+third of species: morphology 0.63, tree 0.43).
+
+\subsection{Which traits matter}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\columnwidth]{Images/traits.png}
+  \caption{Share of 20 random subsets of genera in which backward elimination keeps
+  each trait among its last three, without (left) and with (right) the tree axes.}
+  \label{fig:traits}
+\end{figure}
+
+Without the tree, eye length is among the last three traits kept in every subset for
+diet and foraging, and mandible length in 75\% for diet and nesting
+(Figure~\ref{fig:traits}). Once the tree is included, eye length is dropped for diet
+(10\%): its information is largely inherited. The traits that remain informative
+beyond relatedness are body size for nesting (80\%), pronotum width and femur length
+for diet (70\% and 55\%), and head width and femur length for foraging (85\% and
+80\%). These rankings describe importance, not a better model: when the elimination is
+nested in the outer cross-validation, the selected subsets never beat all 9 traits
+(from $-0.005$ to $-0.055$ AUC), so all traits are kept.
+
+\subsection{Size correction and model choice}
+The size corrections give nearly the same mean AUC with morphology alone (Weber
+ratios 0.619, allometric residuals 0.614, geometric mean 0.612, raw log 0.608). We keep Weber ratios: Weber's
+length has no missing values, whereas a geometric-mean ratio retains information from a removed trait through its denominator, confounding the results of feature elimination.
+Model choice matters even less (Table~\ref{tab:models}, Appendix): logistic regression
+(0.652), SVM (0.648), XGBoost (0.641), MLP (0.640), random forest (0.632) and $k$NN
+(0.631) are not significantly different on average (corrected $p \geq 0.10$); the
+non-linear models lose mostly on nesting (XGBoost $-0.054$, $p = 0.02$). With 343 species, the simplest model is
+enough.
+
+\subsection{Re-analysis of Sosiak \& Barden}
+\begin{table}[t]
+\centering
+\caption{Accuracy of the random forest of \cite{Sosiak2021} on their published data
+(320 specimens, 169 species) under three validation protocols.}
+\label{tab:sosiak}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+Target & Majority & OOB (theirs) & Species out & Genus out \\
+\midrule
+Functional role & 0.30 & 0.80 & 0.54 & 0.41 \\
+Nesting niche   & 0.38 & 0.84 & 0.68 & 0.61 \\
+Foraging niche  & 0.36 & 0.83 & 0.67 & 0.63 \\
+Ecomorph        & 0.25 & 0.79 & 0.55 & 0.45 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Their out-of-bag accuracy is reproduced (Table~\ref{tab:sosiak}), but it is computed
+on specimens, so the other specimens of the same species are in the training set.
+Holding out whole species costs 15--26 points and holding out genera 20--39 points; for
+functional role and ecomorph, the remaining accuracy is only 10--20 points above the
+majority class. The issue is the validation protocol, not the data or the model.
+
+% ==============================================================================
+\section{Discussion}
+\paragraph{Signal between lineages, not between congeners}
+Morphology predicts nesting across lineages, but it does not separate the ecologies of
+closely related species. Within a genus, the morphologically closest congener shares
+the diet, nesting or habitat of a species no more often than a random congener; only
+foraging shows a weak signal ($+0.09$, sign test $p = 0.008$ over 30 genus--label
+cells). Models trained inside the 6 genera with at least 10 species are too unstable to
+conclude (AUC 0.43--0.61 on 11--15 labels per category). Shuffling morphology within genera does
+not remove its contribution, whereas shuffling it within larger clades does. The
+adaptive signal we detect thus separates genera that independently evolved the same
+nesting habit, which is the signature of convergence.
+
+\paragraph{Microhabitat, not biome}
+Body shape reflects where an ant lives at a small scale (its nest site, and possibly
+closed vs open vegetation) rather than the biome. This agrees with \cite{Sosiak2021}, whose foraging
+target was a vertical stratum (arboreal, epigaeic, leaf litter, subterranean).
+
+\paragraph{Limits}
+Our 343 species are a small and biased sample of more than 14\,000 described ants.
+Learning curves are still rising, and on a 110-species subset with 20 measurements,
+the extra measurements help diet only (0.66 to 0.72), so more species would likely
+help more than more traits. Ecological labels compiled from the literature may
+sometimes be inferred from relatives, which would favour the phylogeny. Finally, the
+open vs closed gain over relatedness is not significant after correction for multiple
+tests and should be checked on more species. In addition, using only a single set of measurements per species ignores variability among individuals within the same species, introducing noise into the dataset and making the patterns harder to learn.
+
+\paragraph{What this means for the field}
+Model choice changed our results by at most 0.02 AUC, while the validation protocol
+changed those of \cite{Sosiak2021} by 20--39 accuracy points. For ecomorphological
+prediction, how models are evaluated matters more than which model is used.
+
+\section{Conclusion}
+We evaluated whether worker morphology predicts ant ecology beyond relatedness, using
+genus-held-out cross-validation, train-only phylogenetic coordinates and a
+nearest-relatives baseline. Nesting follows body shape beyond relatedness, including in
+isolated lineages, whereas diet and foraging behaviour mostly follow ancestry. We
+recommend that ecomorphological models always be evaluated on held-out lineages and
+compared with a phylogenetic baseline.
+
+\section*{Acknowledgements}
+We thank Tongyi Liu, Agathe Puissant and S\'ebastien Ollier (UNIL, Department of
+Ecology and Evolution) for the data and their guidance, and our teaching assistant
+Strahinja Nikolic.
+
+% ==============================================================================
+\section*{Ethical risks}
+The host lab sees trait predictions as a foundation for studying functional diversity
+in ant communities from morphological data, and would use them as a complementary
+source of information, independently verified whenever possible. Trait-prediction
+models like ours are also used to fill gaps in ecological databases, whose
+predicted diets, nesting sites or habitats then feed macroecological analyses,
+red-list assessments and invasive-species screening. Our predictions can look reliable
+on average while being much worse for lineages poorly represented in the training data,
+typically the rare, tropical and understudied ants for which predictions are most
+needed. Ecologists, conservation practitioners and, indirectly, the species concerned
+would be affected: a confident but wrong prediction can bias downstream analyses and
+misdirect conservation effort. The severity is moderate and the likelihood high if
+predictions are released as plain labels, because model outputs tend to be reused
+without their uncertainty
+\cite{Penone2014}.
+
+We measured this failure mode directly. Random folds overestimate relatedness-based
+models by up to 0.13 AUC compared with genus-held-out folds; for nesting, relatedness
+falls to chance for isolated lineages; habitat is not predictable from the detailed
+biomes; and the published 77--85\% accuracy of \cite{Sosiak2021} falls to 41--63\% when
+genera are held out. We therefore report only genus-held-out results, always next to a
+nearest-relatives baseline, report performance as a function of phylogenetic distance
+so that users can judge reliability for a given lineage, do not release predictions for
+the detailed habitats, and recommend that any shared prediction comes with its
+probability and its distance to the nearest training relative. We cannot correct the
+taxonomic and geographic bias of the dataset (343 of more than 14\,000 described
+species) and state it as a limitation.
+
+The dataset is unpublished: at the lab's request, it is kept out of our code
+repository. Parts of it were processed by a hosted LLM assistant during development
+(Appendix~\ref{app:ai}), which we disclosed to the lab. Finally, we present our
+re-analysis of \cite{Sosiak2021}, made on their published data, as a difference in
+validation protocol, namely how well models generalise to unseen genera, and not as a
+criticism of the authors; the host lab agreed with this framing.
+
+\bibliographystyle{IEEEtran}
+\bibliography{literature}
+
+% ==============================================================================
+\clearpage
+\appendices
+
+\section{Ecological labels}\label{app:labels}
+\begin{table}[h]
+\centering
+\caption{Ecological labels and number of species carrying each (a species can carry
+several labels per category). Struck labels have fewer than 10 species and are removed;
+Ex is merged into Ap.}
+\label{tab:labels}
+\footnotesize
+\begin{tabular}{p{0.95\columnwidth}}
+\toprule
+\textbf{Diet:} Ap aphid-tender 169, Om omnivore 160, Pr predator 127, Sc scavenger 114,
+Gr granivore 48, Fg fungus-grower 29, Ex extrafloral nectar 7 (merged into Ap). \\
+\textbf{Nesting:} TAL twigs and logs 147, GRO ground 138, CAN canopy 116, UND
+underground 91, LIT leaf litter 51, \sout{NOM nomadic 6}. \\
+\textbf{Foraging:} MR mass recruiter 129, HT homopteran tender 122, SF solitary forager
+110, GH group hunter 26, FG fungus grower 25, AA army ant 12, \sout{RD raids 7}. \\
+\textbf{Habitat:} RF rainforest 190, GR grassland 105, SH scrubland 105, TF temperate
+forest 96, UA urban 74, AA agricultural 66, TDF tropical dry forest 60, CO coastal 51,
+RZ riparian 46, DE desert 29, \sout{BF boreal forest 2}, \sout{TU tundra 2}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\columnwidth]{Images/label_histograms.png}
+  \caption{Number of species per label in each category.}
+  \label{fig:classes_histograms}
+\end{figure}
+
+\section{Supplementary figures and tables}\label{app:figs}
+
+\begin{table}[h]
+\centering
+\caption{Model comparison (morphology + tree, mean AUC, genus-held-out CV).}
+\label{tab:models}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+Model & Diet & Forag. & Nest. & Habitat & Mean \\
+\midrule
+Logistic regression ($L_2$) & 0.748 & 0.742 & 0.597 & 0.522 & 0.652 \\
+SVM (RBF)                   & 0.753 & 0.729 & 0.583 & 0.528 & 0.648 \\
+Logistic regression ($L_1$) & 0.740 & 0.731 & 0.596 & 0.520 & 0.647 \\
+XGBoost                     & 0.737 & 0.736 & 0.543 & 0.546 & 0.641 \\
+MLP (1 hidden layer)        & 0.745 & 0.737 & 0.552 & 0.526 & 0.640 \\
+Random forest               & 0.742 & 0.707 & 0.548 & 0.530 & 0.632 \\
+$k$NN                       & 0.736 & 0.696 & 0.559 & 0.531 & 0.631 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t] % Spans both columns; placed at the top of the page
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth, height=0.38\textheight, keepaspectratio]{Images/raw_correlation_matrix.png}
+        \caption{Raw}
+        \label{fig:corr_raw}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth, height=0.38\textheight, keepaspectratio]{Images/ratio_correlation_matrix.png}
+        \caption{Ratio}
+        \label{fig:corr_ratio}
+    \end{subfigure}
+    
+    \vspace{6pt} % Vertical spacing between rows
+    
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth, height=0.38\textheight, keepaspectratio]{Images/GM_correlation_matrix.png}
+        \caption{Geometric Mean (GM)}
+        \label{fig:corr_gm}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth, height=0.38\textheight, keepaspectratio]{Images/allometry_removed_correlation_matrix.png}
+        \caption{Allometry Removed}
+        \label{fig:corr_allometry}
+    \end{subfigure}
+    
+    \caption{Comparison of correlation matrices across different normalization methods.}
+    \label{fig:all_correlations}
+\end{figure*}
+
+\section{Use of AI tools}\label{app:ai}
+We used several LLM assistants: ChatGPT (OpenAI), Claude Code with Claude Opus
+(Anthropic), DeepSeek and Qwen. The research questions, the experiments and what to look
+for in their results were decided by us: for example evaluating on held-out genera,
+testing whether morphology adds information beyond relatedness, checking how predictions
+degrade with phylogenetic distance, and re-analysing Sosiak and Barden's data. The
+assistants helped us write the scripts that implement these experiments and present
+their outputs as tables and figures, which let us run more experiments in the time
+available. We also used them to explain methods (PCoA, corrected $t$-tests, permutation
+tests), to review code, which helped us find several evaluation problems (pooled AUC,
+per-axis scaling of all-species PCoA, changing label sets in the distance analysis), and
+to draft and edit parts of the report and of our emails to the host lab. We checked their
+output by reading and reviewing every change in pull requests, re-running experiments,
+and comparing independent implementations written by different team members (e.g.\
+train-only PCoA and block scaling: 0.652 vs 0.653 AUC; size corrections reproduced with
+two code paths within 0.002). Every number in this report comes from a script in our
+repository. The authors take full responsibility for the content.
+
+\end{document}

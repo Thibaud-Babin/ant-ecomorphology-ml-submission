@@ -1,0 +1,49 @@
+diet
+nesting
+foraging
+habitat
+lo                            0      20     40     70     100
+task     model                                               
+diet     logreg morph       0.670  0.736  0.700  0.631  0.725
+         logreg morph+tree  0.797  0.800  0.808  0.667  0.738
+         logreg tree        0.790  0.785  0.767  0.643  0.661
+         nn5 (tree)         0.801  0.792  0.771  0.614  0.583
+foraging logreg morph       0.623  0.668  0.604  0.604  0.706
+         logreg morph+tree  0.819  0.728  0.743  0.668  0.834
+         logreg tree        0.829  0.740  0.707  0.669  0.834
+         nn5 (tree)         0.849  0.742  0.693  0.668  0.789
+habitat  logreg morph       0.566  0.608  0.571  0.495  0.507
+         logreg morph+tree  0.656  0.635  0.529  0.492  0.482
+         logreg tree        0.654  0.611  0.539  0.497  0.482
+         nn5 (tree)         0.678  0.626  0.523  0.518  0.478
+nesting  logreg morph       0.672  0.687  0.640  0.604  0.667
+         logreg morph+tree  0.716  0.655  0.594  0.524  0.619
+         logreg tree        0.693  0.640  0.584  0.467  0.500
+         nn5 (tree)         0.691  0.619  0.562  0.469  0.551
+lo         0     20    40    70    100
+task                                  
+diet      0.98  0.73  0.31  0.08  0.19
+foraging  0.98  0.73  0.31  0.08  0.19
+habitat   0.98  0.73  0.32  0.08  0.19
+nesting   0.98  0.73  0.32  0.08  0.19
+
+=== genus CV only (no scheme confound), distance tertiles ===
+[0, np.float64(70.3), np.float64(92.2), 300]
+lo                           0.0    70.3   92.2
+task     model                                 
+diet     logreg morph       0.676  0.613  0.638
+         logreg morph+tree  0.777  0.685  0.644
+         logreg tree        0.762  0.676  0.589
+         nn5 (tree)         0.772  0.693  0.559
+foraging logreg morph       0.686  0.607  0.641
+         logreg morph+tree  0.736  0.658  0.765
+         logreg tree        0.730  0.556  0.725
+         nn5 (tree)         0.695  0.605  0.689
+habitat  logreg morph       0.536  0.529  0.487
+         logreg morph+tree  0.537  0.555  0.470
+         logreg tree        0.541  0.546  0.478
+         nn5 (tree)         0.550  0.543  0.508
+nesting  logreg morph       0.682  0.576  0.627
+         logreg morph+tree  0.652  0.563  0.526
+         logreg tree        0.633  0.546  0.426
+         nn5 (tree)         0.589  0.551  0.440

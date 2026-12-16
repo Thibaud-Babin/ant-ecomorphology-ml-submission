@@ -1,0 +1,51 @@
+logreg m diet 33s
+logreg m nesting 58s
+logreg m foraging 88s
+logreg m habitat 135s
+            auc  f1_tuned  f1_05  f1_floor
+task                                      
+diet      0.723     0.526  0.518     0.457
+foraging  0.716     0.422  0.411     0.320
+habitat   0.574     0.381  0.359     0.372
+nesting   0.675     0.531  0.497     0.474
+mean AUC 0.672
+task
+diet             {'C=0.3': 9, 'C=0.1': 4, 'C=3': 1, 'C=1': 1}
+foraging    {'C=0.03': 5, 'C=3': 3, 'C=1': 2, 'C=0.3': 2, ...
+habitat     {'C=3': 5, 'C=1': 3, 'C=0.1': 3, 'C=0.3': 2, '...
+nesting       {'C=0.1': 6, 'C=0.03': 4, 'C=1': 3, 'C=0.3': 2}
+Name: chosen, dtype: object
+logreg t25 diet 32s
+logreg t25 nesting 58s
+logreg t25 foraging 91s
+logreg t25 habitat 141s
+            auc  f1_tuned  f1_05  f1_floor
+task                                      
+diet      0.828     0.700  0.679     0.457
+foraging  0.861     0.673  0.626     0.320
+habitat   0.649     0.415  0.396     0.372
+nesting   0.673     0.513  0.492     0.474
+mean AUC 0.753
+task
+diet                    {'C=0.01': 11, 'C=1': 3, 'C=0.03': 1}
+foraging    {'C=0.03': 6, 'C=0.01': 5, 'C=0.1': 2, 'C=0.3'...
+habitat     {'C=0.01': 5, 'C=3': 5, 'C=1': 3, 'C=0.3': 1, ...
+nesting                 {'C=0.01': 12, 'C=0.03': 2, 'C=3': 1}
+Name: chosen, dtype: object
+logreg mt25 diet 34s
+logreg mt25 nesting 64s
+logreg mt25 foraging 98s
+logreg mt25 habitat 152s
+            auc  f1_tuned  f1_05  f1_floor
+task                                      
+diet      0.836     0.705  0.685     0.457
+foraging  0.868     0.673  0.643     0.320
+habitat   0.652     0.416  0.405     0.372
+nesting   0.700     0.533  0.509     0.474
+mean AUC 0.764
+task
+diet         {'C=0.01': 7, 'C=0.03': 5, 'C=0.1': 2, 'C=1': 1}
+foraging                {'C=0.1': 8, 'C=0.03': 5, 'C=0.3': 2}
+habitat     {'C=0.03': 6, 'C=0.01': 5, 'C=0.1': 2, 'C=3': ...
+nesting                           {'C=0.01': 14, 'C=0.03': 1}
+Name: chosen, dtype: object
