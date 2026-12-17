@@ -78,10 +78,10 @@ your script:  cross_validate(make_pipeline(model), X, Y, cv=get_cv(X, scheme, se
 
 | Kind | Steps | Where |
 |---|---|---|
-| Fixed | parse labels, merges, drop rare labels, log, ratios, absence indicators, eye position, tree axes | `make_dataset` |
-| Learned | imputation, size residuals, scaling | `make_pipeline` |
+| Fixed | parse labels, merges, drop rare labels, log, ratios, absence indicators, eye position | `make_dataset` |
+| Learned | imputation, size residuals, scaling, tree axes (PCoA fitted on the training species, `TrainOnlyPCoA`) | `make_pipeline` |
 
-Two fixed steps technically look at all species, but never at the labels, so they cannot leak target information: the zero replacement value (half the smallest non-zero value of a trait) and the tree axes (PCoA of distances between all 343 species).
+One fixed step technically looks at all species, but never at the labels, so it cannot leak target information: the zero replacement value (half the smallest non-zero value of a trait). The tree axes are learned inside each fold (section 5.4).
 
 ---
 
@@ -140,14 +140,14 @@ Example: ML_rel of *C. brutus* = 1.212 − 1.191 = 0.021, i.e. its femur is abou
 
 Reading the two tables: in `raw`, *C. brutus* is bigger on every trait (it's simply a larger ant). In `ratio`, the size difference sits in `log_size` alone, and the other columns compare *shape*. Relative to body size, *C. brutus* has longer legs and scapes, while *A. currax* is eyeless.
 
-### 3.5 Features, `phylo` set (first 4 of 10 axes)
+### 3.5 Features, `phylo` set (first 4 of 25 axes)
 
 | Species | phy_1 | phy_2 | phy_3 | phy_4 |
 |---|---|---|---|---|
 | *C. brutus* | −96.0 | −55.6 | −5.2 | −6.6 |
 | *A. currax* | −19.0 | 55.6 | 34.0 | 137.6 |
 
-All *Camponotus* species have values close to *C. brutus*; all army ants close to *A. currax*. The numbers have no biological meaning on their own; only distances between species matter.
+All *Camponotus* species have values close to *C. brutus*; all army ants close to *A. currax*. The numbers have no biological meaning on their own; only distances between species matter. (These values come from a PCoA of all species, `phylo_axes()`, used for exploration. In the models, the PCoA is refitted on the training species of each fold, so the coordinates differ slightly from fold to fold.)
 
 ### 3.6 Folds
 
@@ -243,9 +243,11 @@ They are filled inside the pipeline (section 6).
 Models can't read a tree, so we turn it into numbers:
 1. Start from the 343 × 343 matrix of distances along the tree (in millions of years, via the most recent common ancestor).
 2. Run a **PCoA** (classical multidimensional scaling): find coordinates whose distances reproduce the tree distances as well as possible.
-3. Keep the first `n_phylo_axes` (10) coordinates.
+3. Keep the first `n_phylo_axes` (25) coordinates.
 
-Axis 1 captures the deepest split in the tree, the next axes finer and finer groupings. Close relatives get similar values. Computed once on all species without looking at any label.
+Axis 1 captures the deepest split in the tree, the next axes finer and finer groupings. Close relatives get similar values.
+
+**Inside cross-validation, the PCoA is fitted on the training species only** (`TrainOnlyPCoA` in `make_pipeline`, default `phylo_fit="train"`), and the test species are placed on these axes with Gower's add-a-point formula (Gower 1968). No step therefore sees the test species. `make_features("phylo")` still returns all-species axes for exploration; the pipeline replaces them fold by fold. Fitting once on all species uses no labels, but with per-axis standardisation it gives extreme coordinates to held-out genera (mean AUC 0.608 instead of 0.652, `experiments/outputs/exp14_B_tree_axes.csv`).
 
 ### 5.5 Combining sets
 
@@ -336,8 +338,8 @@ Report both: the gap between them measures how much predictions rely on relative
 | `make_targets(task)` | 0/1 DataFrame, species × kept labels | Species without a label removed |
 | `label_report(task)` | DataFrame: label, n_species, status | For checking and for the report |
 | `make_features(name)` | DataFrame, species × features | `name` can combine sets with `+` |
-| `phylo_axes(k=None)` | DataFrame, 343 × k | k defaults to `CONFIG["n_phylo_axes"]` |
-| `make_pipeline(model, impute="median", scale=True, size_residuals=False)` | sklearn `Pipeline` (pandas output) | Pass to `cross_validate`, `GridSearchCV`… |
+| `phylo_axes(k=None)` | DataFrame, 343 × k | All-species PCoA, for exploration; k defaults to `CONFIG["n_phylo_axes"]`. Models refit it per fold |
+| `make_pipeline(model, impute="median", scale=True, size_residuals=False, phylo_fit="train")` | sklearn `Pipeline` (pandas output) | Pass to `cross_validate`, `GridSearchCV`… |
 | `get_cv(X, scheme="genus", seed=0)` | list of `(train_idx, test_idx)` | Pass as `cv=` |
 | `make_folds()` | DataFrame of fold numbers | Cached |
 | `save_folds(path=None)` | path written | Default `data/processed/folds.csv` |
@@ -358,7 +360,7 @@ Internal helpers (leading `_`): `_data()` (cached `load_all()`), `_merged_labels
 | `absence_indicator_names` | `Eye_L_EL` → `eyeless`, `Post_P_L_PPL` → `no_postpetiole` | Name of the 0/1 column for zeros | |
 | `zero_replacement_fraction` | 0.5 | 0 → this × smallest non-zero value | Our proposal |
 | `size_trait` | `Weber_L_WL` | Body-size proxy for ratios | Standard (Sosiak) |
-| `n_phylo_axes` | 10 | Number of tree axes | Our proposal; could be tuned |
+| `n_phylo_axes` | 25 | Number of tree axes | Chosen by comparing 20 and 25 axes (`experiments/e14_reconcile.py`) |
 | `n_folds` | 5 | Folds per scheme | |
 | `seeds` | (0, 1, 2) | Repetitions of the fold assignment | |
 
