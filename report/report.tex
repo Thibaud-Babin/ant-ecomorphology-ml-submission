@@ -11,6 +11,7 @@
 \usepackage[normalem]{ulem}
 \usepackage{hyperref}
 \usepackage{subcaption}
+\usepackage{float}
 \hypersetup{colorlinks=true, linkcolor=blue!50!black, citecolor=blue!50!black, urlcolor=blue!50!black,
   pdftitle={Does body shape predict ant ecology beyond relatedness?},
   pdfauthor={Thibaud Babin, Haris Aouini, Sacha Magnollay}}
@@ -257,13 +258,13 @@ enough.
 \subsection{Re-analysis of Sosiak \& Barden}
 \begin{table}[t]
 \centering
-\caption{Accuracy of the random forest of \cite{Sosiak2021} on their published data
+\caption{Accuracy of the random forest of Sosiak and Barden~\cite{Sosiak2021} on their published data
 (320 specimens, 169 species) under three validation protocols.}
 \label{tab:sosiak}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{lcccc}
 \toprule
-Target & Majority & OOB (theirs) & Species out & Genus out \\
+Target & Majority & OOB (Sosiak) & Species out & Genus out \\
 \midrule
 Functional role & 0.28 & 0.83 & 0.53 & 0.38 \\
 Nesting niche   & 0.38 & 0.86 & 0.67 & 0.60 \\
@@ -274,14 +275,23 @@ Ecomorph        & 0.25 & 0.80 & 0.59 & 0.46 \\
 \end{table}
 
 Their out-of-bag accuracy is reproduced (Table~\ref{tab:sosiak}), but it is computed
-on specimens: 103 of their 169 species have 2--4 specimens, so the other specimens of
-the same species are in the training set. A random split of specimens gives the same
-accuracy (0.79--0.84), which confirms that the gain comes from these shared species.
-Holding out whole species costs 18--31 points and holding out genera 23--45 points; for
-functional role and ecomorph, the remaining accuracy is only 10--20 points above the
-majority class, and balanced accuracy with genera held out is only 0.18--0.42. 
+on specimens: 103 of their 169 species have 2--4 specimens, so other specimens of the
+same species remain in the training set. The validation therefore leaks information:
+conspecific, often near-identical specimens appear on both sides of the split, and the
+model can partly succeed by recognising the species rather than by learning a
+generalisable relationship between morphology and ecology. A random split of specimens
+gives the same accuracy (0.79--0.84), which confirms that the gain comes from these
+shared species. Holding out whole species costs 18--31 points and holding out genera
+23--45 points; for functional role and ecomorph, the remaining accuracy is only 10--20
+points above the majority class, and balanced accuracy with genera held out is only
+0.18--0.42.
 
-The issue is the validation protocol, not the data or the model. This does not change the overall conclusion: morphology does carry a real, above-chance signal about functional role and ecomorph. It does, however, call for nuance about the strength of that relationship. The correlation is substantially weaker than the specimen-level out-of-bag figures suggest, and the original accuracies should be read as an upper bound reflecting within-species similarity rather than as an estimate of how well the approach transfers to unseen species or genera.
+The issue is the validation protocol, not the data or the model. This does not change
+the overall conclusion: morphology carries a real, above-chance signal about ecology.
+It does, however, call for nuance about its strength: the relationship is substantially
+weaker than the specimen-level out-of-bag figures suggest, and the original accuracies
+should be read as an upper bound reflecting within-species similarity rather than as an
+estimate of how well the approach transfers to unseen species or genera.
 
 % ==============================================================================
 \section{Discussion}
@@ -372,7 +382,7 @@ criticism of the authors; the host lab agreed with this framing.
 \bibliography{literature}
 
 % ==============================================================================
-\clearpage
+\onecolumn
 \appendices
 
 \section{The dataset}\label{app:data}
@@ -380,7 +390,7 @@ Each species is one row: 9 worker measurements, its position in the phylogeny, a
 ecological labels. Table~\ref{tab:measures} describes the measurements and
 Table~\ref{tab:rows} shows what a few rows look like.
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \caption{Worker measurements of the 343 species (mm): median, range and number of
 missing values. Total length is dropped (106 missing); Weber's length is the body-size
@@ -405,7 +415,7 @@ Femur length (ML)     & hind femur                     & 1.02 [0.22--5.73] & 40 
 \end{tabular}
 \end{table}
 
-\begin{table*}[t]
+\begin{table}[H]
 \centering
 \caption{Four rows of the dataset (4 of the 9 measurements shown, in mm; -- = missing).
 Codes are listed in Table~\ref{tab:labels}.}
@@ -421,17 +431,17 @@ Species & HW & EL & WL & ML & Diet & Nesting & Foraging & Habitat \\
 \textit{Camponotus aethiops} & 1.09 & 0.38 & 2.25 & --   & Om    & GRO, UND & SF     & GR, SH, TF \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 \section{Ecological labels}\label{app:labels}
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \caption{Ecological labels and number of species carrying each (a species can carry
 several labels per category). Struck labels have fewer than 10 species and are removed;
 Ex is merged into Ap.}
 \label{tab:labels}
 \footnotesize
-\begin{tabular}{p{0.95\columnwidth}}
+\begin{tabular}{p{0.9\textwidth}}
 \toprule
 \textbf{Diet:} Ap aphid-tender 169, Om omnivore 160, Pr predator 127, Sc scavenger 114,
 Gr granivore 48, Fg fungus-grower 29, Ex extrafloral nectar 7 (merged into Ap). \\
@@ -446,16 +456,16 @@ RZ riparian 46, DE desert 29, \sout{BF boreal forest 2}, \sout{TU tundra 2}. \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[h]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=\columnwidth]{Images/label_histograms.png}
+  \includegraphics[width=0.75\textwidth]{Images/label_histograms.png}
   \caption{Number of species per label in each category.}
   \label{fig:classes_histograms}
 \end{figure}
 
 \section{Supplementary figures and tables}\label{app:figs}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \caption{Model comparison (morphology + tree, mean AUC, genus-held-out CV).}
 \label{tab:models}
@@ -475,18 +485,18 @@ $k$NN                       & 0.736 & 0.696 & 0.559 & 0.531 & 0.631 \\
 \end{tabular}
 \end{table}
 
-\begin{figure*}[t] % Spans both columns; placed at the top of the page
+\begin{figure}[H]
     \centering
     \begin{subfigure}[b]{0.48\textwidth}
         \centering
-        \includegraphics[width=\textwidth, height=0.38\textheight, keepaspectratio]{Images/raw_correlation_matrix.png}
+        \includegraphics[width=\textwidth, height=0.3\textheight, keepaspectratio]{Images/raw_correlation_matrix.png}
         \caption{Raw}
         \label{fig:corr_raw}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.48\textwidth}
         \centering
-        \includegraphics[width=\textwidth, height=0.38\textheight, keepaspectratio]{Images/ratio_correlation_matrix.png}
+        \includegraphics[width=\textwidth, height=0.3\textheight, keepaspectratio]{Images/ratio_correlation_matrix.png}
         \caption{Ratio}
         \label{fig:corr_ratio}
     \end{subfigure}
@@ -495,21 +505,21 @@ $k$NN                       & 0.736 & 0.696 & 0.559 & 0.531 & 0.631 \\
     
     \begin{subfigure}[b]{0.48\textwidth}
         \centering
-        \includegraphics[width=\textwidth, height=0.38\textheight, keepaspectratio]{Images/GM_correlation_matrix.png}
+        \includegraphics[width=\textwidth, height=0.3\textheight, keepaspectratio]{Images/GM_correlation_matrix.png}
         \caption{Geometric Mean (GM)}
         \label{fig:corr_gm}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.48\textwidth}
         \centering
-        \includegraphics[width=\textwidth, height=0.38\textheight, keepaspectratio]{Images/allometry_removed_correlation_matrix.png}
+        \includegraphics[width=\textwidth, height=0.3\textheight, keepaspectratio]{Images/allometry_removed_correlation_matrix.png}
         \caption{Allometry Removed}
         \label{fig:corr_allometry}
     \end{subfigure}
     
     \caption{Comparison of correlation matrices across different normalization methods.}
     \label{fig:all_correlations}
-\end{figure*}
+\end{figure}
 
 \section{Use of AI tools}\label{app:ai}
 We used several LLM assistants: ChatGPT (OpenAI), Claude Code with Claude Opus
