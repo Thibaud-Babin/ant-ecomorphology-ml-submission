@@ -13,6 +13,7 @@ dependencies = [
     "seaborn",
     "shap",
     "xgboost",
+    "openpyxl",
 ]
 
 [tool.uv]

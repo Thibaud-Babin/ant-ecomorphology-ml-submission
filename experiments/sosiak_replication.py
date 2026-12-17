@@ -8,6 +8,9 @@ import numpy as np, pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import StratifiedKFold, GroupKFold, cross_val_predict
 from sklearn.metrics import accuracy_score, balanced_accuracy_score
+from common import start_log
+
+start_log("sosiak_replication.log")
 
 F = Path(__file__).resolve().parents[1] / "FESosiakSA1.xlsx"
 df = pd.read_excel(F, sheet_name="all data (raw measurements)")

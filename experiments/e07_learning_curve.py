@@ -9,6 +9,7 @@ from e06_model_selection import auc_cols, features
 from sklearn.linear_model import LogisticRegression
 from sklearn.multiclass import OneVsRestClassifier
 
+start_log("exp7.log")
 GENUS = _data()["genus"]
 LR = lambda C: make_pipeline(OneVsRestClassifier(LogisticRegression(C=C, class_weight="balanced", max_iter=5000)))
 rows = []

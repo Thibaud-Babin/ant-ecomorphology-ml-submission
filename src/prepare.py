@@ -27,7 +27,10 @@ from sklearn.impute import IterativeImputer, KNNImputer, SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-from load_data import load_all
+try:
+    from .load_data import load_all
+except ImportError:  # scripts run with src/ on sys.path (experiments, src/*.py)
+    from load_data import load_all
 
 ROOT = Path(__file__).resolve().parents[1]
 

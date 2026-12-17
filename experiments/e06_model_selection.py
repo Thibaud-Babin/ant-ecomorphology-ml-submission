@@ -129,6 +129,7 @@ def run(model, kind, task, seed, scheme="genus"):
 if __name__ == "__main__":
     model = sys.argv[1]; kind = sys.argv[2] if len(sys.argv) > 2 else "mt25"
     scheme = sys.argv[3] if len(sys.argv) > 3 else "genus"
+    start_log("results_exp6.log" if scheme == "genus" else "e06_random.log", "a")
     # random-fold runs go to a separate folder so that e06b only compares genus-CV runs
     out = OUT / ("exp6" if scheme == "genus" else "exp6_random"); out.mkdir(exist_ok=True)
     f = out / f"{model}_{kind}.csv"
