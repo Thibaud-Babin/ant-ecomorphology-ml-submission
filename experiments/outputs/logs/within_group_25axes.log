@@ -1,6 +1,4 @@
 R — real genus, composition-corrected concordance ...
-site-packages/rdata\conversion\_conversion.py:918: UserWarning: Missing constructor for R class "phylo". The underlying R object is returned instead.
-  warnings.warn(
   R diet: done
   R nesting: done
   R foraging: done
@@ -83,6 +81,6 @@ P_keep_relatives  habitat prevalence      50.0  13.0
 P_keep_relatives  nesting       knn1      25.0   9.0
 P_keep_relatives  nesting       knn3      25.0  13.0
 P_keep_relatives  nesting prevalence      25.0   8.0
-saved results/groups\within_group_compare.png
+saved results\groups\within_group_compare.png
 
-saved outputs to results/groups
+saved outputs to results\groups
