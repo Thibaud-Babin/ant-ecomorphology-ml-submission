@@ -10,6 +10,7 @@ from sklearn.model_selection import GroupKFold
 from sklearn.linear_model import LogisticRegression
 from sklearn.multiclass import OneVsRestClassifier
 LR = lambda: make_pipeline(OneVsRestClassifier(LogisticRegression(C=1.0, class_weight="balanced", max_iter=3000)))
+start_log("exp10.log")
 GENUS = _data()["genus"]; B = 20
 CK = OUT / "exp10_stability.csv"
 rows = pd.read_csv(CK).to_dict("records") if CK.exists() else []

@@ -136,5 +136,7 @@ def part_D():
 
 if __name__ == "__main__":
     from prepare import make_features, make_targets
-    for p in (sys.argv[1:] or ["A", "B", "C", "D"]):
+    parts = sys.argv[1:] or ["A", "B", "C", "D"]
+    start_log(f"exp14_{''.join(parts)}.log")
+    for p in parts:
         globals()[f"part_{p}"]()

@@ -1,6 +1,7 @@
 """Nesting: 200 within-clade permutations of morphology (10/20/40 clades), seeds 0-2, genus CV, morph+relatives."""
 import time
 from e05_morph_beyond_relatives import *
+start_log("exp8.log")
 Z = linkage(squareform(D_ALL.to_numpy(), checks=False), "average")
 rng = np.random.default_rng(1); t0 = time.time(); rows = []
 obs = {s: run("nesting", "genus", s, "both") for s in SEEDS}

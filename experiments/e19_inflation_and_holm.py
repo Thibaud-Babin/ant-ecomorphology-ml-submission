@@ -63,6 +63,7 @@ def holm():
 
 
 if __name__ == "__main__":
+    start_log("e19.log")
     pd.set_option("display.width", 200)
     h = holm(); h.to_csv(OUT / "exp19_holm.csv")
     print("=== Holm correction (5 tests, morphology shuffled within 20 clades) ===\n", h.round(4))

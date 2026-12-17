@@ -58,7 +58,7 @@ python src/prepare.py                # loads the data, prints a summary and runs
 python tests/test_foldwise_auc.py     # self-check of the fold-averaged AUC
 ```
 
-Dependencies: numpy, pandas, scipy, scikit-learn, xgboost, pyreadr, rdata, matplotlib, seaborn.
+Dependencies: numpy, pandas, scipy, scikit-learn, xgboost, openpyxl, pyreadr, rdata, matplotlib, seaborn.
 
 ---
 
@@ -131,7 +131,7 @@ except the nested elimination `e16` (about 12 min) and the permutation tests `e0
 ## Use of AI tools
 
 AI assistants were used to help write code and present results; see the appendix "Use of AI tools" of
-the report for details.
+the [report](report/report.tex) for details.
 
 ## References
 
@@ -139,4 +139,4 @@ the report for details.
   lineages. *Functional Ecology*, 35, 139–152. https://doi.org/10.1111/1365-2435.13697
 - Gower, J. C. (1968). Adding a point to vector diagrams in multivariate analysis. *Biometrika*, 55, 582–585.
 - Nadeau, C. & Bengio, Y. (2003). Inference for the generalization error. *Machine Learning*, 52, 239–281.
-- Full bibliography: `report/literature.bib`.
+- Full bibliography: [`report/literature.bib`](report/literature.bib).

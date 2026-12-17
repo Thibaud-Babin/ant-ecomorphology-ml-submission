@@ -76,6 +76,7 @@ def permuted_morph(groups, rng):
 
 
 if __name__ == "__main__":
+    start_log("results_exp5.log")
     rows = []
     for task in TASKS:
         for scheme in ("random", "genus"):

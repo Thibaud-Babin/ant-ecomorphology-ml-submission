@@ -12,8 +12,12 @@ from sklearn.metrics import (accuracy_score, average_precision_score, confusion_
                              f1_score, multilabel_confusion_matrix,
                              precision_recall_fscore_support, roc_auc_score)
 
-from models import build, ACTIVE, GRID_N_JOBS
-from prepare import CONFIG, ROOT, TASKS, get_cv, make_dataset
+try:
+    from .models import build, ACTIVE, GRID_N_JOBS
+    from .prepare import CONFIG, ROOT, TASKS, get_cv, make_dataset
+except ImportError:  # scripts run with src/ on sys.path
+    from models import build, ACTIVE, GRID_N_JOBS
+    from prepare import CONFIG, ROOT, TASKS, get_cv, make_dataset
 
 THRESHOLD = 0.5
 OUT = ROOT / "results"

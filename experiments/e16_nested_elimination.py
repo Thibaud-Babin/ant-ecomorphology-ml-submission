@@ -152,6 +152,7 @@ def summarize(df, ext):
 
 
 if __name__ == "__main__":
+    start_log("e16.log", "a")
     existing = pd.read_csv(CK) if CK.exists() else pd.DataFrame()
     done = set(existing.task.unique()) if len(existing) else set()
     for task in TASKS_E16:
