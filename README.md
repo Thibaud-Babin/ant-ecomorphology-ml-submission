@@ -63,19 +63,43 @@ Label codes and counts are listed in the report appendix (Table "Ecological labe
 
 ## Setup
 
-Python ≥ 3.12, CPU only.
+Python 3.12 or later (results produced and re-checked with **Python 3.14.3**), CPU only.
+
+**1. Install the exact package versions** (pinned in `requirements.txt`; `pyproject.toml` and
+`uv.lock` pin the same versions):
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
-pip install -r requirements.txt      # or: uv sync  (exact versions from uv.lock)
-mkdir data                           # then copy mor_eco.RData into data/
-python src/prepare.py                # loads the data, prints a summary and runs the sanity checks
-python tests/test_foldwise_auc.py     # self-check of the fold-averaged AUC
-python check_report_numbers.py        # report numbers vs saved outputs (+ dataset checksum)
+pip install -r requirements.txt
 ```
 
-Dependencies: numpy, pandas, scipy, scikit-learn, xgboost, openpyxl, pyreadr, rdata, matplotlib, seaborn.
+or, with [uv](https://docs.astral.sh/uv/): `uv sync`, then prefix commands with `uv run`.
+
+| Package | Version | Used for |
+|---|---|---|
+| numpy, pandas, scipy | 2.4.3, 3.0.2, 1.17.1 | data handling |
+| scikit-learn | 1.8.0 | models, cross-validation, metrics |
+| xgboost | 3.4.1 | XGBoost model |
+| pyreadr, rdata | 0.5.9, 1.1.0 | reading `mor_eco.RData` |
+| openpyxl | 3.1.5 | reading the Sosiak & Barden spreadsheet |
+| matplotlib | 3.10.8 | figures |
+| seaborn | 0.13.2 | only `src/exploratory/data_exploration.py` |
+
+**2. Add the dataset** (not distributed, see Data availability): copy `mor_eco.RData` into the
+existing `data/` folder (`data/README.md`).
+
+**3. Check the installation:**
+
+```bash
+python src/prepare.py                # loads the data, prints a summary and runs the sanity checks
+python tests/test_foldwise_auc.py    # self-check of the fold-averaged AUC
+python check_report_numbers.py       # report numbers vs saved outputs (+ dataset checksum)
+```
+
+With these versions, rerunning the headline model (`cd experiments && python e06_model_selection.py
+logreg mt25`, about 3 min) reproduces `experiments/outputs/exp6/logreg_mt25.csv` byte for byte.
+Other versions may change results in the third decimal.
 
 ---
 
