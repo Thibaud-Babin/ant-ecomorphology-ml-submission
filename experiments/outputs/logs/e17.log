@@ -23,4 +23,4 @@
 40 clades: observed 0.634 | relatives only 0.525 | gain +0.109
   null mean 0.557 sd 0.049 | 9/200 permutations >= observed | p = 0.0498
 
-saved to C:\Users\riri9\Desktop\MA1\Machine Learning\ant-ecomorphology-ml\experiments\outputs (270s)
+saved to experiments/outputs (270s)

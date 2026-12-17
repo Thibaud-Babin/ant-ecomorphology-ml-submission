@@ -682,6 +682,6 @@ if __name__ == "__main__":
     folds = make_folds()
     for col in ("random_s0", "genus_s0"):
         print(f"{col}: species per fold {folds[col].value_counts().sort_index().tolist()}")
-    print(f"saved to {save_folds()}")
+    print(f"saved to {save_folds().relative_to(ROOT)}")
     print()
     run_checks()

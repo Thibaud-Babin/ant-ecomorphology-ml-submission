@@ -233,4 +233,4 @@ if __name__ == "__main__":
         for model in [m for m in ACTIVE if m != "dummy"]:
             for scheme in ("random", "genus"):
                 plot_confusion(cms, task, model, scheme)
-    print(f"\nSaved to {OUT}")
+    print(f"\nSaved to {OUT.relative_to(ROOT)}")

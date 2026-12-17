@@ -200,11 +200,11 @@ def plot(df: pd.DataFrame) -> None:
     fig.tight_layout()
     path = OUT / "per_fold_scores.png"
     fig.savefig(path, dpi=140, bbox_inches="tight")
-    print(f"\nsaved {path}")
+    print(f"\nsaved {path.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
     scores = run()
     report(scores)
     plot(scores)
-    print(f"saved {OUT / 'per_fold_scores.csv'}")
+    print(f"saved {(OUT / 'per_fold_scores.csv').relative_to(ROOT)}")
