@@ -279,8 +279,9 @@ the same species are in the training set. A random split of specimens gives the 
 accuracy (0.79--0.84), which confirms that the gain comes from these shared species.
 Holding out whole species costs 18--31 points and holding out genera 23--45 points; for
 functional role and ecomorph, the remaining accuracy is only 10--20 points above the
-majority class, and balanced accuracy with genera held out is only 0.18--0.42. The
-issue is the validation protocol, not the data or the model.
+majority class, and balanced accuracy with genera held out is only 0.18--0.42. 
+
+The issue is the validation protocol, not the data or the model. This does not change the overall conclusion: morphology does carry a real, above-chance signal about functional role and ecomorph. It does, however, call for nuance about the strength of that relationship. The correlation is substantially weaker than the specimen-level out-of-bag figures suggest, and the original accuracies should be read as an upper bound reflecting within-species similarity rather than as an estimate of how well the approach transfers to unseen species or genera.
 
 % ==============================================================================
 \section{Discussion}
