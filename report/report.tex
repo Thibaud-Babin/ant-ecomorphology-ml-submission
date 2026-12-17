@@ -96,7 +96,9 @@ keeps the 232 species found in only one of the two groups (78\% closed).
 Total length is missing for 106 species and is dropped; Weber's length, a standard
 measure of ant body size \cite{Geraghty2007}, is complete. Eight eyeless species have
 eye length 0: we add an \emph{eyeless} indicator and replace the zero by half the
-smallest non-zero value. All measurements are log-transformed, as is standard in
+smallest non-zero value. Remaining missing values (femur 40, mandible 21, scape 15,
+pronotum 5 species) are imputed with the training-fold median; KNN and iterative
+imputation give the same AUC (0.617). All measurements are log-transformed, as is standard in
 morphometrics. We compare raw log measurements with three size corrections:
 Weber's length ratios ($\log x - \log \mathrm{WL}$, keeping $\log \mathrm{WL}$ as a
 separate size feature), Mosimann's geometric-mean ratios \cite{Mosimann1970,
@@ -285,6 +287,10 @@ closed vs open vegetation) rather than the biome. This agrees with \cite{Sosiak2
 target was a vertical stratum (arboreal, epigaeic, leaf litter, subterranean).
 
 \paragraph{Limits}
+The signal is real but moderate: outside habitat, AUCs lie between 0.60 and 0.75
+(0.5 = chance), only the nesting gain over relatedness remains significant after
+correction for multiple tests, and models differ significantly only for XGBoost on
+nesting.
 Our 343 species are a small and biased sample of more than 14\,000 described ants.
 Learning curves are still rising, and on a 110-species subset with 20 measurements,
 the extra measurements help diet only (0.66 to 0.72), so more species would likely
