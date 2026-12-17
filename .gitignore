@@ -21,7 +21,8 @@ Thumbs.db
 data/processed/
 
 # Unpublished lab data: never commit (host-lab request)
-data/
+data/*
+!data/README.md
 *.RData
 *.rda
 *.rds
