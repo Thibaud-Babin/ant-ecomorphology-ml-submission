@@ -74,6 +74,7 @@ src/                     data pipeline and evaluation (imported by everything el
   correlation_analysis.py  feature correlation matrices (report appendix)
   histogram_labels.py      label histograms (report appendix)
   exploratory/             analyses that guided our choices but are not in the report
+                           (plot_lda_insights.py reads results/ written by src/evaluate.py: run that first)
 experiments/             one script per result of the report (run from this folder)
   common.py, phylo_axes.py shared helpers (train-only PCoA, fold-averaged scores)
   e05 ... e20              see the table below
