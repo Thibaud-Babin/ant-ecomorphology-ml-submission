@@ -79,7 +79,7 @@ under the same protocol.
 The host lab (UNIL, Department of Ecology and Evolution) measured workers on AntWeb
 specimen images and compiled ecological categories from AntWiki and other sources.
 The dataset is unpublished, so it is not included in our repository; it is available
-from the host lab on request. Code, experiment outputs and figures are at \url{https://github.com/Thibaud-Babin/ant-ecomorphology-ml-submission}. It has one row per species: 9 worker measurements for 343 species in 90 genera (39 genera with a single species),
+from the host lab on request. Code, experiment outputs and figures are at \url{https://github.com/Thibaud-Babin/ant-ecomorphology-ml-submission}. It has one row per species: 9 worker measurements (Appendix~\ref{app:data}) for 343 species in 90 genera (39 genera with a single species),
 a phylogenetic distance matrix covering all species, and ecological categories. Each
 species can carry several labels per category (Appendix~\ref{app:labels}), so each
 category is a multi-label problem. Labels carried by fewer than 10 species are removed (boreal forest, tundra, nomadic
@@ -349,6 +349,54 @@ criticism of the authors; the host lab agreed with this framing.
 % ==============================================================================
 \clearpage
 \appendices
+
+\section{The dataset}\label{app:data}
+Each species is one row: 9 worker measurements, its position in the phylogeny, and its
+ecological labels. Table~\ref{tab:measures} describes the measurements and
+Table~\ref{tab:rows} shows what a few rows look like.
+
+\begin{table}[h]
+\centering
+\caption{Worker measurements of the 343 species (mm): median, range and number of
+missing values. Total length is dropped (106 missing); Weber's length is the body-size
+measure; 8 eyeless species have an eye length of 0.}
+\label{tab:measures}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Measurement & What it measures & Median [range] & Missing \\
+\midrule
+Head width (HW)       & widest part of the head        & 0.97 [0.29--4.86] & 0 \\
+Head length (HL)      & front of head to vertex        & 1.04 [0.33--4.66] & 0 \\
+Eye length (EL)       & longest axis of the eye        & 0.20 [0--1.63]    & 0 \\
+Mandible length (MLF) & mandible, frontal view         & 0.48 [0.13--3.55] & 21 \\
+Scape length (SL)     & first antennal segment         & 0.84 [0.19--4.49] & 15 \\
+Weber's length (WL)   & length of the mesosoma (body size) & 1.35 [0.36--5.84] & 0 \\
+Pronotum width (PW)   & widest part of the pronotum    & 0.65 [0.18--2.70] & 5 \\
+Femur length (ML)     & hind femur                     & 1.02 [0.22--5.73] & 40 \\
+\textit{Total length (TL)} & \textit{whole body}       & \textit{4.45 [1.38--20.1]} & \textit{106} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{Four rows of the dataset (4 of the 9 measurements shown, in mm; -- = missing).
+Codes are listed in Table~\ref{tab:labels}.}
+\label{tab:rows}
+\footnotesize
+\begin{tabular}{@{}lccccllll@{}}
+\toprule
+Species & HW & EL & WL & ML & Diet & Nesting & Foraging & Habitat \\
+\midrule
+\textit{Atta cephalotes}     & 1.64 & 0.30 & 2.71 & 3.16 & Fg    & GRO, UND & FG, MR & RF, TDF, GR, AA \\
+\textit{Pheidole absurda}    & 0.68 & 0.13 & 0.95 & 0.74 & Gr    & UND      & MR     & RF, UA \\
+\textit{Eciton lucanoides}   & 1.63 & 0.15 & 2.66 & 2.16 & Pr    & GRO, LIT & AA     & RF \\
+\textit{Camponotus aethiops} & 1.09 & 0.38 & 2.25 & --   & Om    & GRO, UND & SF     & GR, SH, TF \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 \section{Ecological labels}\label{app:labels}
 \begin{table}[h]
