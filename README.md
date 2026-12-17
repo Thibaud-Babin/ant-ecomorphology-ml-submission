@@ -140,7 +140,7 @@ except the nested elimination `e16` (about 12 min) and the permutation tests `e0
 | Nested backward elimination (selected subset vs all traits) | `python e16_nested_elimination.py` | `outputs/e16_nested_elimination*.csv` |
 | Size corrections (ratio, GM, raw, residuals) | `python e20_size_corrections.py` | `outputs/logs/size_corrections_src_check.log` |
 | Tree-axis variants; 110 species with 20 measurements | `python e14_reconcile.py B D` | `outputs/exp14_*.csv` |
-| Learning curves | `python e07_learning_curve.py` | `outputs/exp7_curve.csv` |
+| Learning curves (appendix figure) | `python e07_learning_curve.py`, then `python e21_learning_curve_figure.py` | `outputs/exp7_curve.csv`, `report/Images/learning_curve.png` |
 | Sosiak & Barden re-analysis | `python sosiak_replication.py` (uses `../FESosiakSA1.xlsx`) | `outputs/sosiak_replication.csv` |
 | Within-genus models and congener test | `python src/within_group_study.py` | `results/groups/`, log in `experiments/outputs/logs/within_group_25axes.log` |
 | Appendix: label histograms, correlation matrices | `python src/histogram_labels.py`, `python src/correlation_analysis.py` | `report/Images/` |

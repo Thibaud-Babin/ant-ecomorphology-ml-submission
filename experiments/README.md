@@ -30,6 +30,7 @@ projected with Gower's add-a-point formula (`phylo_axes.pcoa_fit_project`).
 | `e18_report_figures.py` | Report figures: AUC vs distance to the closest training species; trait-stability heatmap | Nesting: tree 0.69 → 0.47 with distance, morphology 0.60–0.69 |
 | `e19_inflation_and_holm.py` | Random-fold inflation with the Table 1 setup; Holm correction of the five permutation tests | Tree +0.13, relatives +0.13, morphology +0.06; nesting p = 0.025 after correction, open/closed 0.28 |
 | `e20_size_corrections.py` | Weber ratios vs geometric-mean ratios vs raw logs vs allometric residuals | 0.619 / 0.612 / 0.608 / 0.614 |
+| `e21_learning_curve_figure.py` | Appendix figure: test AUC vs number of training species (from `e07`) | Still rising for diet, foraging, nesting; habitat flat at chance |
 | `sosiak_replication.py` | Sosiak & Barden (2021) random forest on their data, with stricter validation | 80–86% (their protocol) → 38–62% with genera held out |
 
 `e06_model_selection.py <model> [features] [scheme]`: models `logreg`, `l1logreg`, `svm_rbf`, `knn`,

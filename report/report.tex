@@ -328,7 +328,8 @@ The signal is real but moderate: outside habitat, the best feature set reaches A
 0.64--0.75 (0.5 = chance), only the nesting gain over relatedness survives correction
 for multiple tests, and among models only XGBoost differs significantly (on nesting).
 Several limits of the data contribute to this. Our 343 species are a small and biased
-sample of more than 14\,000 described ants, and learning curves are still rising; on a
+sample of more than 14\,000 described ants, and learning curves are still rising
+(Figure~\ref{fig:learning}, Appendix); on a
 110-species subset with 20 measurements, the extra measurements help diet only (0.66
 to 0.72), so more species would likely help more than more traits. Each species is
 described by a single set of measurements, which ignores variation among individuals
@@ -495,6 +496,16 @@ $k$NN                       & 0.736 & 0.696 & 0.559 & 0.531 & 0.631 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{Images/learning_curve.png}
+  \caption{Learning curves: test AUC under genus-held-out CV when the model is trained on
+  25, 50, 75 and 100\% of the training genera (logistic regression, $C = 0.01$, 3 seeds).
+  AUC still rises at the full training set for diet, foraging and nesting, so more species
+  would likely help; habitat stays at chance whatever the training size.}
+  \label{fig:learning}
+\end{figure}
 
 \begin{figure}[H]
     \centering
