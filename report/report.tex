@@ -79,45 +79,51 @@ under the same protocol.
 \subsection{Data}
 The host lab (UNIL, Department of Ecology and Evolution) measured workers on AntWeb
 specimen images and compiled ecological categories from AntWiki and other sources.
-The dataset is unpublished, so it is not included in our repository; it is available
-from the host lab on request. Code, experiment outputs and figures are at \url{https://github.com/Thibaud-Babin/ant-ecomorphology-ml-submission}. It has one row per species: 9 worker measurements (Appendix~\ref{app:data}) for 343 species in 90 genera (39 genera with a single species),
-a phylogenetic distance matrix covering all species, and ecological categories. Each
+The dataset has one row per species: 9 worker measurements (Appendix~\ref{app:data})
+for 343 species in 90 genera, 39 of which have a single species, together with a
+phylogenetic distance matrix covering all species and four ecological categories. A
 species can carry several labels per category (Appendix~\ref{app:labels}), so each
-category is a multi-label problem. Labels carried by fewer than 10 species are removed (boreal forest, tundra, nomadic
-nesting, raids), and the rare extrafloral-nectar diet is merged with aphid-tending
-into one sugar-feeding label. Classes are unbalanced: in
-foraging, three of the seven labels account for 84\% of assignments.
-For habitat, we also follow the host lab's suggestion and group biomes into closed
+category is a multi-label problem. We remove labels carried by fewer than 10 species
+(boreal forest, tundra, nomadic nesting, raids) and merge the rare extrafloral-nectar
+diet with aphid-tending into one sugar-feeding label. Even so, classes remain
+unbalanced: in foraging, three of the seven labels account for 84\% of assignments.
+For habitat, following the host lab's suggestion, we also group biomes into closed
 (rainforest, tropical dry and temperate forest) and open (grassland, scrubland,
-desert), excluding riparian, coastal and human-modified habitats. The main analysis
-keeps the 232 species found in only one of the two groups (78\% closed).
+desert), excluding riparian, coastal and human-modified habitats; the main analysis
+keeps the 232 species found in only one of the two groups (78\% closed). The dataset
+is unpublished and therefore not in our repository; it is available from the host lab
+on request. Code, experiment outputs and figures are at \url{https://github.com/Thibaud-Babin/ant-ecomorphology-ml-submission}.
 
 \subsection{Features}
 \paragraph{Morphology}
-Total length is missing for 106 species and is dropped; Weber's length, a standard
-measure of ant body size \cite{Geraghty2007}, is complete. Eight eyeless species have
-eye length 0: we add an \emph{eyeless} indicator and replace the zero by half the
-smallest non-zero value. Remaining missing values (femur 40, mandible 21, scape 15,
-pronotum 5 species) are imputed with the training-fold median; KNN and iterative
-imputation give the same AUC (0.617). All measurements are log-transformed, as is standard in
-morphometrics. We compare raw log measurements with three size corrections:
-Weber's length ratios ($\log x - \log \mathrm{WL}$, keeping $\log \mathrm{WL}$ as a
-separate size feature), Mosimann's geometric-mean ratios \cite{Mosimann1970,
-Jungers1995}, and allometric residuals of a regression on $\log \mathrm{WL}$
-\cite{Klingenberg2016}. Raw measurements mostly scale with body size (correlation
-0.88--0.94 with Weber's length, 0.57 for eye length); after Weber ratios, the mean
-absolute correlation between features drops from 0.82 to 0.31
-(Appendix~\ref{app:figs}). Standardisation and the allometric regression are fitted on
-the training folds only.
+All measurements are log-transformed, as is standard in morphometrics. Because larger
+ants are larger in every dimension, raw measurements mostly reflect body size: they
+correlate at 0.88--0.94 with Weber's length (0.57 for eye length). We therefore correct
+for size before modelling. Total length, the obvious size measure, is missing for 106
+species, so we use Weber's length instead, a standard measure of ant body size
+\cite{Geraghty2007} that is available for every species. We compare raw log
+measurements with three corrections: Weber's length ratios ($\log x - \log \mathrm{WL}$,
+keeping $\log \mathrm{WL}$ as a separate size feature), Mosimann's geometric-mean ratios
+\cite{Mosimann1970, Jungers1995}, and allometric residuals of a regression on
+$\log \mathrm{WL}$ \cite{Klingenberg2016}. With Weber ratios, the mean absolute
+correlation between features drops from 0.82 to 0.31 (Appendix~\ref{app:figs}).
+Two details complete the preprocessing. The eight eyeless species have an eye length of
+0, so we add an \emph{eyeless} indicator and replace the zero by half the smallest
+non-zero value. The remaining missing values (femur 40, mandible 21, scape 15, pronotum
+5 species) are imputed with the training-fold median; KNN and iterative imputation give
+the same AUC (0.617). Imputation, standardisation and the allometric regression are all
+fitted on the training folds only.
 
 \paragraph{Phylogeny}
-The phylogeny enters the models as coordinates. Principal coordinates analysis (PCoA)
-\cite{Gower1966} of the patristic distances is fitted on the training species of each
-fold, keeping 25 axes, and test species are projected onto these axes with Gower's
-add-a-point formula \cite{Gower1968}. No preprocessing step therefore sees the test
-species. Fitting the PCoA on all species uses no labels, but with per-axis
-standardisation it creates extreme coordinates for held-out genera (mean AUC 0.608
-instead of 0.652).
+The phylogeny enters the models as coordinates. We apply principal coordinates
+analysis (PCoA) \cite{Gower1966} to the patristic distances (the branch length between
+two species, i.e.\ twice the time since their common ancestor), keeping 25 axes. So
+that no preprocessing step sees the test species, the PCoA is fitted on the training
+species of each fold, and test species are then projected onto these axes with Gower's
+add-a-point formula \cite{Gower1968}. The simpler alternative, fitting the PCoA once on
+all species, uses no labels but is harmful in practice: with per-axis standardisation,
+it creates extreme coordinates for held-out genera and lowers the mean AUC from 0.652
+to 0.608.
 
 \subsection{Evaluation}
 \paragraph{Cross-validation}
@@ -176,21 +182,25 @@ Morphology + tree     & \textbf{0.748} & \textbf{0.742} & 0.597 & 0.522 & \textb
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:main} shows two opposite patterns. For diet and foraging, the tree
-alone beats morphology alone by about 0.07 AUC, and adding morphology to it brings
-only $+0.02$--$0.03$ (not significant). For nesting, morphology alone is the best
-predictor (0.640) while the tree and the nearest relatives are close to chance.
-The permutation test confirms it: morphology adds $+0.10$ AUC to the nearest
-relatives for nesting, against $+0.01$ for diet and foraging. With morphology shuffled
-within 20 clades of the tree, the nesting gain is significant ($p = 0.005$, 200
-permutations; $p = 0.025$ after Holm correction over the five categories tested, and
-$p = 0.016$ with 10 or 40 clades). Shuffling morphology within genera instead leaves
-the gain intact ($p = 0.29$, 20 permutations): the
-information lies in differences between genera of the same clade, not between congeners. Species that nest in leaf litter or in the soil
-resemble each other across distant lineages, which suggests convergent adaptation.
-With the detailed biomes, habitat is unpredictable for every feature set (AUC
-$\approx 0.52$). Grouped into closed vs open habitats, morphology reaches 0.639 against
-0.525 for the nearest relatives, but the gain over relatedness ($+0.11$) is not
+Table~\ref{tab:main} shows two opposite patterns. For diet and foraging, relatedness
+dominates: the tree alone beats morphology alone by about 0.07 AUC, and adding
+morphology to it brings only $+0.02$--$0.03$ (not significant).
+
+Nesting shows the reverse. Morphology alone is the best predictor (0.640), while the
+tree and the nearest relatives are close to chance. To test whether morphology adds
+information beyond relatedness, we add it to the nearest relatives: it raises the AUC
+by $+0.10$ for nesting, against $+0.01$ for diet and foraging. This gain is
+significant: when morphology is shuffled within 20 clades of the tree, none of 200
+permutations reaches it ($p = 0.005$; $0.025$ after Holm correction over the five
+categories tested; $0.016$ with 10 or 40 clades). Shuffling morphology within genera,
+by contrast, leaves the gain intact ($p = 0.29$, 20 permutations), so the information
+lies in differences between genera of the same clade, not between congeners. Species
+that nest in leaf litter or in the soil resemble each other across distant lineages,
+which suggests convergent adaptation.
+
+Habitat is unpredictable with the detailed biomes (AUC $\approx 0.52$ for every
+feature set). Grouped into closed vs open habitats, morphology reaches 0.639 against
+0.525 for the nearest relatives, but this gain over relatedness ($+0.11$) is not
 significant ($p = 0.07$ with 20 clades, $0.28$ after Holm correction).
 
 Hard predictions tell a more cautious story. With tuned thresholds, the macro-F1 of
@@ -258,13 +268,15 @@ enough.
 \subsection{Re-analysis of Sosiak \& Barden}
 \begin{table}[t]
 \centering
-\caption{Accuracy of the random forest of Sosiak and Barden~\cite{Sosiak2021} on their published data
-(320 specimens, 169 species) under three validation protocols.}
+\caption{Accuracy of the random forest of Sosiak and Barden~\cite{Sosiak2021} on their
+published data (320 specimens, 169 species): out-of-bag (OOB) as in the original study,
+with specimens of the same species in training, then with whole species or genera held
+out.}
 \label{tab:sosiak}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{lcccc}
 \toprule
-Target & Majority & Species in & Species out & Genus out \\
+Target & Majority & Sosiak (Species in) & Species out & Genus out \\
 \midrule
 Functional role & 0.28 & 0.83 & 0.53 & 0.38 \\
 Nesting niche   & 0.38 & 0.86 & 0.67 & 0.60 \\
@@ -313,16 +325,15 @@ target was a vertical stratum (arboreal, epigaeic, leaf litter, subterranean).
 
 \paragraph{Limits}
 The signal is real but moderate: outside habitat, the best feature set reaches AUC
-0.64--0.75 (0.5 = chance), only the nesting gain over relatedness remains significant after
-correction for multiple tests, and models differ significantly only for XGBoost on
-nesting.
-Our 343 species are a small and biased sample of more than 14\,000 described ants.
-Learning curves are still rising, and on a 110-species subset with 20 measurements,
-the extra measurements help diet only (0.66 to 0.72), so more species would likely
-help more than more traits. Ecological labels compiled from the literature may
-sometimes be inferred from relatives, which would favour the phylogeny. Finally, the
-open vs closed gain over relatedness is not significant after correction for multiple
-tests and should be checked on more species. In addition, using only a single set of measurements per species ignores variability among individuals within the same species, introducing noise into the dataset and making the patterns harder to learn.
+0.64--0.75 (0.5 = chance), only the nesting gain over relatedness survives correction
+for multiple tests, and among models only XGBoost differs significantly (on nesting).
+Several limits of the data contribute to this. Our 343 species are a small and biased
+sample of more than 14\,000 described ants, and learning curves are still rising; on a
+110-species subset with 20 measurements, the extra measurements help diet only (0.66
+to 0.72), so more species would likely help more than more traits. Each species is
+described by a single set of measurements, which ignores variation among individuals
+and adds noise. Finally, ecological labels compiled from the literature may sometimes
+be inferred from relatives, which would favour the phylogeny.
 
 \paragraph{What this means for the field}
 Model choice changed our results by at most 0.02 AUC, while the validation protocol
