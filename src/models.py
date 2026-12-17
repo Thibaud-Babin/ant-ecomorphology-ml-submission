@@ -19,7 +19,10 @@ from sklearn.multiclass import OneVsRestClassifier
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.svm import SVC
 
-from prepare import _data, _genus_folds, make_pipeline
+try:
+    from .prepare import _data, _genus_folds, make_pipeline
+except ImportError:  # scripts run with src/ on sys.path
+    from prepare import _data, _genus_folds, make_pipeline
 
 BASELINE = "dummy"
 INNER_FOLDS = 3

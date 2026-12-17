@@ -33,6 +33,7 @@ def corrected_t(d, n_te, n_tr):
 
 
 if __name__ == "__main__":
+    start_log("results_e06b.log")
     df = pd.concat([pd.read_csv(f) for f in R.glob("*.csv")] + [nn5_folds()])
     df["name"] = df.model + ":" + df.features
     key = ["task", "seed", "fold"]

@@ -127,6 +127,7 @@ def figure_traits():
 
 
 if __name__ == "__main__":
+    start_log("e18.log")
     figure_traits()
     if "--plot-only" in sys.argv:
         figure_distance(pd.read_csv(OUT / "exp18_distance.csv")); sys.exit()

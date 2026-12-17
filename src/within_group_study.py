@@ -74,8 +74,33 @@ SEED = 0
 MIN_GENUS_FOR_KFOLD = 10
 KFOLD_SPLITS = 3
 OUT = ROOT / "results" / "groups"
+LOG = ROOT / "experiments" / "outputs" / "logs" / "within_group_25axes.log"
 
 MODELS = ("prevalence", "congener", "knn1", "knn3")
+
+
+class _Tee:
+    """Write to the terminal and to the experiment log file."""
+
+    def __init__(self, *streams):
+        self.streams = streams
+
+    def write(self, data):
+        for stream in self.streams:
+            stream.write(data)
+        return len(data)
+
+    def flush(self):
+        for stream in self.streams:
+            stream.flush()
+
+
+def start_log(path: Path) -> None:
+    """Mirror stdout/stderr to ``path``."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    log = open(path, "w", encoding="utf-8", errors="replace")
+    sys.stdout = _Tee(sys.stdout, log)
+    sys.stderr = _Tee(sys.stderr, log)
 
 
 # ----------------------------------------------------------------------------------
@@ -489,6 +514,7 @@ def plot(summary: pd.DataFrame, r_report: pd.DataFrame) -> None:
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
+    start_log(LOG)
     pd.set_option("display.width", 200)
 
     print("R — real genus, composition-corrected concordance ...", flush=True)

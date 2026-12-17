@@ -1,4 +1,4 @@
-"""Shared experiment helpers (scratch, not part of the repo)."""
+"""Shared experiment helpers: outputs, logging, out-of-fold predictions and scores."""
 import sys, warnings
 from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
@@ -14,6 +14,32 @@ from prepare import CONFIG, TASKS, get_cv, make_dataset, make_pipeline, _data
 OUT = Path(__file__).resolve().parent / "outputs"
 OUT.mkdir(exist_ok=True)
 SEEDS = CONFIG["seeds"]
+
+
+class _Tee:
+    """Write to several text streams (terminal + log file)."""
+
+    def __init__(self, *streams):
+        self.streams = streams
+
+    def write(self, data):
+        for stream in self.streams:
+            stream.write(data)
+        return len(data)
+
+    def flush(self):
+        for stream in self.streams:
+            stream.flush()
+
+
+def start_log(name: str, mode: str = "w"):
+    """Mirror stdout and stderr to outputs/logs/<name>; returns the open log file."""
+    log_dir = OUT / "logs"
+    log_dir.mkdir(parents=True, exist_ok=True)
+    log = open(log_dir / name, mode, encoding="utf-8", errors="replace")
+    sys.stdout = _Tee(sys.stdout, log)
+    sys.stderr = _Tee(sys.stderr, log)
+    return log
 
 
 def _proba(model, X):

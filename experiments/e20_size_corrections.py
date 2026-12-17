@@ -17,8 +17,10 @@ warnings.filterwarnings("ignore")
 
 from evaluate import run  # noqa: E402
 from models import MODELS  # noqa: E402
+from common import start_log  # noqa: E402
 
 if __name__ == "__main__":
+    start_log("size_corrections_src_check.log")
     logreg = [m for m in MODELS if m.startswith("logreg")][:1]
     print(logreg)
     for feat, kw in [("ratio", {}), ("GM", {}), ("raw", {}), ("raw", {"size_residuals": True})]:

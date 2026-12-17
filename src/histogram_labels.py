@@ -3,7 +3,10 @@
 Run ``python src/histogram_labels.py``; used for the label histogram of the report appendix.
 """
 import matplotlib.pyplot as plt
-from prepare import ROOT, TASKS, make_targets
+try:
+    from .prepare import ROOT, TASKS, make_targets
+except ImportError:  # run as `python src/histogram_labels.py`
+    from prepare import ROOT, TASKS, make_targets
 
 fig, axes = plt.subplots(2, 2, figsize=(10, 8))
 
