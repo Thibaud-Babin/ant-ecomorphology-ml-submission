@@ -1,4 +1,9 @@
-"""Model registry.
+"""Legacy model registry from the start of the project, kept for traceability.
+
+The report's main experiments (model selection, Table 1 and model comparison) are
+configured in ``experiments/e06_model_selection.py``; this registry is retained so
+older scripts (``src/evaluate.py``, ``src/exploratory/``) and ``e20`` remain
+reproducible against the original pipeline.
 
 Each entry of ``MODELS`` gives an estimator, its hyper-parameter grid and its
 preprocessing options; ``build(name)`` returns the full scikit-learn pipeline
@@ -73,6 +78,8 @@ class _ProbSVC(BaseEstimator, ClassifierMixin):
         return self.svc_.predict(X)
 
 
+# Legacy registry (dummy, lda, etc.) from the project's initial pipeline.
+# It is not imported by the report's e06 experiments; see the module docstring.
 MODELS = {
     "dummy": dict(
         active=True,
