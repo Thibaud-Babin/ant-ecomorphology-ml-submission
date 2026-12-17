@@ -134,7 +134,7 @@ than a random pairing of the same genus would.
 
 **K — genera with `g ≥ 10`, 3-fold inside the genus**
 
-> Update (15 Dec): with 25 train-only tree axes (`CONFIG["n_phylo_axes"] = 25`), the `logreg` column becomes diet 0.602, nesting 0.428, foraging 0.605, habitat 0.544 (11–15 cells each). These swings show the K models are too unstable to interpret; the R concordance result is unchanged (foraging +0.091, p = 0.008). Log: `experiments/outputs/logs/within_group_25axes.log`.
+> Update (15 Dec): with 25 train-only tree axes (`CONFIG["n_phylo_axes"] = 25`), the `logreg` column becomes diet 0.602, nesting 0.428, foraging 0.605, habitat 0.544 (11–32 genus–label cells). These swings show the K models are too unstable to interpret; the R concordance result is unchanged (foraging +0.091, p = 0.008). Log: `experiments/outputs/logs/within_group_25axes.log`.
 
 | task | prevalence | congener | knn1 | knn3 | logreg |
 |---|---|---|---|---|---|

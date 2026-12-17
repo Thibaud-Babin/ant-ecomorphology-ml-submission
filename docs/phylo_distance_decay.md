@@ -1,5 +1,10 @@
 # Generalization decay across evolutionary distance
 
+> **Exploratory write-up (Dec 12).** This first version pooled random and genus folds and used 20
+> all-species tree axes. The figure and numbers in the report come from the revised analysis in
+> `experiments/e18_report_figures.py` (25 train-only axes, fold-averaged AUC, plus a genus-folds-only
+> check), with outputs `experiments/outputs/exp18_distance*.csv`. The conclusions are the same.
+
 Branch `exp/phylo-distance-decay` (from `fix/prep-and-diagnostics`).
 Script: `src/exploratory/decay_experiment.py`; outputs: `results/decay/` (gitignored).
 Protocol: `tune=False`, registered models dummy/lda/logreg/rf/svm/knn, features

@@ -1,4 +1,7 @@
-"""Replicate Sosiak & Barden 2021 RF on their own specimen data, with stricter validation."""
+"""Replicate Sosiak & Barden 2021 RF on their own specimen data, with stricter validation.
+
+Output: outputs/sosiak_replication.csv (accuracy and balanced accuracy per target and protocol).
+"""
 import warnings; warnings.filterwarnings("ignore")
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -34,6 +37,7 @@ for t in ["func_role", "nest_niche", "forag_niche", "ecomorph"]:
         r[name + "_bal"] = balanced_accuracy_score(y, p)
     rows.append(r)
 res = pd.DataFrame(rows).set_index("target").round(3)
+res.to_csv(Path(__file__).resolve().parent / "outputs" / "sosiak_replication.csv")
 pd.set_option("display.width", 250)
 print(res[["majority", "oob_specimen", "random_specimen_cv", "species_held_out", "genus_held_out", "subfamily_held_out"]].to_string())
 print("\nbalanced accuracy (chance = 1/#classes):")

@@ -31,7 +31,6 @@ def oof_proba(X, Y, model, scheme, seed, **pipe_kw):
     """
     P = np.zeros(Y.shape)
     fold = np.full(len(Y), -1)
-    # RF benefits from parallel candidate/fold fits; small grids stay serial.
     n_jobs = GRID_N_JOBS if model == "rf" else 1
     for k, (tr, te) in enumerate(get_cv(X, scheme, seed)):
         pipe = build(model, n_jobs=n_jobs, **pipe_kw).fit(X.iloc[tr], Y.iloc[tr].to_numpy())
@@ -88,8 +87,8 @@ def overall_scores(Y, P, fold):
     aucs = [a for a in aucs if not np.isnan(a)]
     aps = [a for a in aps if not np.isnan(a)]
     return {
-        "mean_label_accuracy": (y == pred).mean(),          # = 1 - Hamming loss
-        "subset_accuracy": accuracy_score(y, pred),         # all labels exactly right
+        "mean_label_accuracy": (y == pred).mean(),
+        "subset_accuracy": accuracy_score(y, pred),
         "macro_f1": f1_score(y, pred, average="macro", zero_division=0),
         "micro_f1": f1_score(y, pred, average="micro", zero_division=0),
         "samples_f1": f1_score(y, pred, average="samples", zero_division=0),
@@ -106,8 +105,8 @@ def global_summary(overall, baseline="dummy", exclude_tasks=(), metrics=None):
     """
     m = list(metrics or ["macro_f1", "micro_f1", "samples_f1", "macro_auc", "macro_ap"])
     d = overall[~overall.task.isin(exclude_tasks)]
-    per_task = d.groupby(["scheme", "model", "task"])[m].mean()     # mean over seeds
-    g = per_task.groupby(["scheme", "model"]).mean()                 # mean over tasks
+    per_task = d.groupby(["scheme", "model", "task"])[m].mean()
+    g = per_task.groupby(["scheme", "model"]).mean()
     base = g.xs(baseline, level="model")
     out = g.copy()
     for c in m:
@@ -169,7 +168,7 @@ def run(tasks=TASKS, features="ratio", models=None,
                     for lab, m in zip(Y.columns, mcm):
                         cms.append({**key, "label": lab, "tn": m[0, 0], "fp": m[0, 1],
                                     "fn": m[1, 0], "tp": m[1, 1]})
-                    if single_label:   # true multiclass confusion matrix (argmax)
+                    if single_label:
                         cm = confusion_matrix(Y.to_numpy().argmax(1), P.argmax(1),
                                               labels=range(Y.shape[1]))
                         multiclass.append({**key, "classes": list(Y.columns), "cm": cm})
@@ -223,14 +222,14 @@ if __name__ == "__main__":
     for mod in [c for c in wide["macro_f1"].columns if c != "dummy"]:
         print(f"\n-- {mod} --")
         print(pd.concat({m: wide[m][mod] - wide[m]["dummy"] for m in metrics}, axis=1).round(3))
-    
+
     print("\n=== Per label, genus folds ===")
     pl = (labels[labels.scheme == "genus"]
           .groupby(["task", "label", "model"])[["n_pos", "prevalence", "accuracy", "f1", "auc", "ap"]]
           .mean().round(3))
     print(pl)
 
-    for task in TASKS:                                 # confusion plots: every active non-baseline model
+    for task in TASKS:
         for model in [m for m in ACTIVE if m != "dummy"]:
             for scheme in ("random", "genus"):
                 plot_confusion(cms, task, model, scheme)

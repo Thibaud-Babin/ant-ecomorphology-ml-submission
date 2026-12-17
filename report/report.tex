@@ -68,7 +68,7 @@ foraging behaviour and habitat. Our contributions are:
 (i) an evaluation protocol that prevents relatives from leaking between training and
 test sets (genus-held-out cross-validation, phylogenetic features fitted on training
 species only, baselines and corrected significance tests);
-(ii) a comparison of morphology, phylogeny and both, which shows that nesting follows
+(ii) a comparison of morphology, phylogeny and both datasets, which shows that nesting follows
 body shape beyond relatedness while diet and foraging mostly follow ancestry; and
 (iii) a re-analysis of \cite{Sosiak2021} showing that their accuracy drops sharply
 under the same protocol.
@@ -96,10 +96,10 @@ on request. Code, experiment outputs and figures are at \url{https://github.com/
 
 \subsection{Features}
 \paragraph{Morphology}
-All measurements are log-transformed, as is standard in morphometrics. Because larger
-ants are larger in every dimension, raw measurements mostly reflect body size: they
+All measurements are log-transformed, as is standard in morphometrics. Because linear
+measurements scale with overall body size, raw measurements mostly reflect size: they
 correlate at 0.88--0.94 with Weber's length (0.57 for eye length). We therefore correct
-for size before modelling. Total length, the obvious size measure, is missing for 106
+for size before modelling. Total length, the most direct size measure, is missing for 106
 species, so we use Weber's length instead, a standard measure of ant body size
 \cite{Geraghty2007} that is available for every species. We compare raw log
 measurements with three corrections: Weber's length ratios ($\log x - \log \mathrm{WL}$,
@@ -121,7 +121,7 @@ two species, i.e.\ twice the time since their common ancestor), keeping 25 axes.
 that no preprocessing step sees the test species, the PCoA is fitted on the training
 species of each fold, and test species are then projected onto these axes with Gower's
 add-a-point formula \cite{Gower1968}. The simpler alternative, fitting the PCoA once on
-all species, uses no labels but is harmful in practice: with per-axis standardisation,
+all species, uses no labels but degrades performance: with per-axis standardisation,
 it creates extreme coordinates for held-out genera and lowers the mean AUC from 0.652
 to 0.608.
 
@@ -543,7 +543,7 @@ their outputs as tables and figures, which let us run more experiments in the ti
 available. We also used them to explain methods (PCoA, corrected $t$-tests, permutation
 tests), to review code, which helped us find several evaluation problems (pooled AUC,
 per-axis scaling of all-species PCoA, changing label sets in the distance analysis), and
-to draft and edit parts of the report and of our emails to the host lab. We checked their
+to draft and edit parts of the report. We checked their
 output by reading and reviewing every change in pull requests, re-running experiments,
 and comparing independent implementations written by different team members (e.g.\
 train-only PCoA and block scaling: 0.652 vs 0.653 AUC; size corrections reproduced with

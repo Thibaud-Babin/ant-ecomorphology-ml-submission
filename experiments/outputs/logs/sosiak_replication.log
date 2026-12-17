@@ -1,0 +1,22 @@
+specimens 320 | species 169 | genera 114 | subfamilies 15
+specimens per species: {1: 66, 2: 56, 3: 46, 4: 1}
+missing values: 661 of 7040 | {'eye_length': 1, 'tarsal_claw_length': 107, 'tarsal_claw_width': 107, 'mandible_angle': 105, 'eye_height_total': 21, 'eye_height_dorsal': 21, 'eye_height_ventral': 21, 'eye_length_total': 21, 'eye_length_anterior': 21, 'eye_length_posterior': 21, 'metafemur_length': 2, 'ventral_head_length': 105, 'ventral_pronotal_length': 105, 'pronotal_width': 3}
+rows with any missing: 111
+ecomorph | classes: 12 | species with >1 label: 0 | largest class share: 0.253
+func_role | classes: 9 | species with >1 label: 0 | largest class share: 0.275
+nest_niche | classes: 6 | species with >1 label: 0 | largest class share: 0.375
+forag_niche | classes: 6 | species with >1 label: 0 | largest class share: 0.378
+             majority  oob_specimen  random_specimen_cv  species_held_out  genus_held_out  subfamily_held_out
+target                                                                                                       
+func_role       0.275         0.834               0.825             0.528           0.384               0.312
+nest_niche      0.375         0.856               0.838             0.666           0.597               0.556
+forag_niche     0.378         0.850               0.844             0.672           0.619               0.559
+ecomorph        0.253         0.800               0.791             0.591           0.456               0.347
+
+balanced accuracy (chance = 1/#classes):
+             random_specimen_cv_bal  species_held_out_bal  genus_held_out_bal  subfamily_held_out_bal
+target                                                                                               
+func_role                     0.678                 0.259               0.178                   0.149
+nest_niche                    0.762                 0.530               0.421                   0.386
+forag_niche                   0.807                 0.463               0.421                   0.364
+ecomorph                      0.726                 0.423               0.297                   0.213

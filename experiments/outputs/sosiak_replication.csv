@@ -1,0 +1,5 @@
+target,majority,oob_specimen,random_specimen_cv,random_specimen_cv_bal,species_held_out,species_held_out_bal,genus_held_out,genus_held_out_bal,subfamily_held_out,subfamily_held_out_bal
+func_role,0.275,0.834,0.825,0.678,0.528,0.259,0.384,0.178,0.312,0.149
+nest_niche,0.375,0.856,0.838,0.762,0.666,0.53,0.597,0.421,0.556,0.386
+forag_niche,0.378,0.85,0.844,0.807,0.672,0.463,0.619,0.421,0.559,0.364
+ecomorph,0.253,0.8,0.791,0.726,0.591,0.423,0.456,0.297,0.347,0.213
