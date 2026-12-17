@@ -219,15 +219,17 @@ third of species: morphology 0.63, tree 0.43).
   \label{fig:traits}
 \end{figure}
 
-Without the tree, eye length is among the last three traits kept in every subset for
-diet and foraging, and mandible length in 75\% for diet and nesting
-(Figure~\ref{fig:traits}). Once the tree is included, eye length is dropped for diet
-(10\%): its information is largely inherited. The traits that remain informative
-beyond relatedness are body size for nesting (80\%), pronotum width and femur length
-for diet (70\% and 55\%), and head width and femur length for foraging (85\% and
-80\%). These rankings describe importance, not a better model: when the elimination is
-nested in the outer cross-validation, the selected subsets never beat all 9 traits
-(from $-0.005$ to $-0.055$ AUC), so all traits are kept.
+Backward elimination removes the least useful trait one at a time, so the last traits
+kept are the most important. We repeated it on 20 random subsets of genera and report
+how often each trait is among the last three (Figure~\ref{fig:traits}). Without the tree,
+eye length is in the top three in all 20 subsets for diet and foraging, and mandible
+length in 75\% of them for diet and nesting. Once the tree is included, eye length falls
+to 10\% for diet: its information is largely inherited. The traits that remain
+informative beyond relatedness are body size for nesting (80\%), pronotum width and
+femur length for diet (70\% and 55\%), and head width and femur length for foraging
+(85\% and 80\%). These rankings measure importance; they do not give a better model.
+When the selection is repeated without ever seeing the test species, the selected
+subsets never beat all 9 traits ($-0.005$ to $-0.055$ AUC), so all traits are kept.
 
 \subsection{Size correction and model choice}
 The size corrections give nearly the same mean AUC with morphology alone (Weber
