@@ -135,7 +135,7 @@ The primary metric is the ROC AUC, the probability that a random positive specie
 scored above a random negative one. It needs no threshold, is insensitive to class
 balance, and equals 0.5 for a random model. It is computed per label within each test
 fold, then averaged over labels and folds: pooling predictions across folds mixes
-differently calibrated models and biases a random model down to 0.36. We also report
+differently calibrated models and biases the AUC of a random model down to 0.35 instead of 0.5. We also report
 macro-F1, compared with the F1 of predicting every label as present.
 \paragraph{Baselines and tests}
 Every model is compared with a dummy classifier and with a \emph{nearest-relatives}
