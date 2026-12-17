@@ -60,8 +60,8 @@ accuracy. Closely related species, however, share both their shape and their eco
 by common descent, so a model can score well by recognising relatives rather than by
 reading body shape.
 
-We ask whether worker morphology predicts ecology \emph{beyond} what relatedness
-explains. We use 343 species (twice as many as \cite{Sosiak2021}) with 9 measurements
+In this interdisciplinary project with an ecology lab, we ask whether worker
+morphology predicts ecology \emph{beyond} what relatedness explains. We use 343 species (twice as many as \cite{Sosiak2021}) with 9 measurements
 and a phylogeny, and four multi-label ecological categories: diet, nesting type,
 foraging behaviour and habitat. Our contributions are:
 (i) an evaluation protocol that prevents relatives from leaking between training and
@@ -103,7 +103,9 @@ morphometrics. We compare raw log measurements with three size corrections:
 Weber's length ratios ($\log x - \log \mathrm{WL}$, keeping $\log \mathrm{WL}$ as a
 separate size feature), Mosimann's geometric-mean ratios \cite{Mosimann1970,
 Jungers1995}, and allometric residuals of a regression on $\log \mathrm{WL}$
-\cite{Klingenberg2016}. Size corrections reduce correlations between features
+\cite{Klingenberg2016}. Raw measurements mostly scale with body size (correlation
+0.88--0.94 with Weber's length, 0.57 for eye length); after Weber ratios, the mean
+absolute correlation between features drops from 0.82 to 0.31
 (Appendix~\ref{app:figs}). Standardisation and the allometric regression are fitted on
 the training folds only.
 
@@ -139,8 +141,11 @@ morphology within clades (200 permutations) and compare the gain of
 the resulting $p$-values are Holm-corrected over the five categories tested.
 
 \subsection{Models}
-The main model is $L_2$-regularised logistic regression, one per label, with the
-regularisation strength chosen by inner genus-grouped cross-validation. We also compare
+The main model is $L_2$-regularised logistic regression, one per label, with balanced
+class weights and the regularisation strength $C \in \{0.01, 0.03, 0.1, 0.3, 1, 3\}$
+chosen by inner 3-fold genus-grouped cross-validation. The strongest regularisation
+($C = 0.01$) is chosen in most folds (all 15 for nesting), as expected for a few hundred
+noisy samples. For F1, each label's decision threshold is tuned on the same inner folds. We also compare
 $L_1$ logistic regression, an RBF SVM, $k$-nearest neighbours, a one-hidden-layer MLP,
 a random forest and XGBoost \cite{Chen2016}, all implemented with scikit-learn
 \cite{Pedregosa2011}. Trait importance is assessed by backward elimination, nested in
@@ -186,6 +191,12 @@ With the detailed biomes, habitat is unpredictable for every feature set (AUC
 $\approx 0.52$). Grouped into closed vs open habitats, morphology reaches 0.639 against
 0.525 for the nearest relatives, but the gain over relatedness ($+0.11$) is not
 significant ($p = 0.07$ with 20 clades, $0.28$ after Holm correction).
+
+Hard predictions tell a more cautious story. With tuned thresholds, the macro-F1 of
+morphology + tree beats predicting every label for diet (0.57 vs 0.46) and foraging
+(0.55 vs 0.32), but only matches it for nesting (0.48 vs 0.47; 0.50 with morphology
+alone) and falls below it for habitat (0.36 vs 0.37): the nesting signal ranks species
+well, but is too weak for reliable yes/no labels.
 
 Random folds inflate scores, mostly for relatedness: $+0.13$ AUC for the tree and for
 the nearest relatives, $+0.11$ for morphology + tree, against $+0.06$ for morphology
@@ -263,10 +274,13 @@ Ecomorph        & 0.25 & 0.80 & 0.59 & 0.46 \\
 \end{table}
 
 Their out-of-bag accuracy is reproduced (Table~\ref{tab:sosiak}), but it is computed
-on specimens, so the other specimens of the same species are in the training set.
+on specimens: 103 of their 169 species have 2--4 specimens, so the other specimens of
+the same species are in the training set. A random split of specimens gives the same
+accuracy (0.79--0.84), which confirms that the gain comes from these shared species.
 Holding out whole species costs 18--31 points and holding out genera 23--45 points; for
 functional role and ecomorph, the remaining accuracy is only 10--20 points above the
-majority class. The issue is the validation protocol, not the data or the model.
+majority class, and balanced accuracy with genera held out is only 0.18--0.42. The
+issue is the validation protocol, not the data or the model.
 
 % ==============================================================================
 \section{Discussion}
