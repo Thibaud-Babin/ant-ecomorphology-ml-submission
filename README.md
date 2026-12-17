@@ -15,6 +15,22 @@ follow ancestry; habitat is unpredictable unless grouped into closed vs open. We
 
 ---
 
+## Quick check (no dataset needed)
+
+```bash
+pip install -r requirements.txt
+python check_report_numbers.py
+```
+
+This recomputes the 94 numbers quoted in the report (tables, p-values, distance analysis, trait
+percentages, size corrections, Sosiak & Barden re-analysis) from the saved outputs in
+`experiments/outputs/` and compares each with the value in `report/report.tex`; it ends with
+`94/94 report numbers match the outputs`. If `data/mor_eco.RData` is present, it also checks that the
+file is the one we used. The full list, with the script and output file behind each number, is in
+[`docs/claims.md`](docs/claims.md).
+
+---
+
 ## Data availability
 
 The dataset (`mor_eco.RData`) was compiled by the host lab: measurements taken on AntWeb specimen
@@ -56,6 +72,7 @@ pip install -r requirements.txt      # or: uv sync  (exact versions from uv.lock
 mkdir data                           # then copy mor_eco.RData into data/
 python src/prepare.py                # loads the data, prints a summary and runs the sanity checks
 python tests/test_foldwise_auc.py     # self-check of the fold-averaged AUC
+python check_report_numbers.py        # report numbers vs saved outputs (+ dataset checksum)
 ```
 
 Dependencies: numpy, pandas, scipy, scikit-learn, xgboost, pyreadr, rdata, matplotlib, seaborn.
@@ -81,7 +98,9 @@ experiments/             one script per result of the report (run from this fold
   exploratory/             earlier or superseded analyses (see experiments/README.md)
   outputs/                 CSV, logs and figures produced by the scripts
 report/                  LaTeX source, bibliography and figures of the report
-docs/                    data-preparation guide and write-ups of two exploratory studies
+docs/                    claims.md (report number -> script -> output), data-preparation guide,
+                         write-ups of two exploratory studies
+check_report_numbers.py  recomputes every report number from experiments/outputs/
 tests/                   unit tests
 ```
 
@@ -122,7 +141,7 @@ except the nested elimination `e16` (about 12 min) and the permutation tests `e0
 | Size corrections (ratio, GM, raw, residuals) | `python e20_size_corrections.py` | `outputs/logs/size_corrections_src_check.log` |
 | Tree-axis variants; 110 species with 20 measurements | `python e14_reconcile.py B D` | `outputs/exp14_*.csv` |
 | Learning curves | `python e07_learning_curve.py` | `outputs/exp7_curve.csv` |
-| Sosiak & Barden re-analysis | `python sosiak_replication.py` (uses `../FESosiakSA1.xlsx`) | printed table |
+| Sosiak & Barden re-analysis | `python sosiak_replication.py` (uses `../FESosiakSA1.xlsx`) | `outputs/sosiak_replication.csv` |
 | Within-genus models and congener test | `python src/within_group_study.py` | `results/groups/`, log in `experiments/outputs/logs/within_group_25axes.log` |
 | Appendix: label histograms, correlation matrices | `python src/histogram_labels.py`, `python src/correlation_analysis.py` | `report/Images/` |
 

@@ -41,7 +41,12 @@ def find_data(path=None) -> Path:
     for p in CANDIDATES:
         if p.exists():
             return p
-    raise FileNotFoundError(f"mor_eco.RData not found in {[str(c) for c in CANDIDATES]}")
+    raise FileNotFoundError(
+        "mor_eco.RData not found (looked in: " + ", ".join(str(c) for c in CANDIDATES) + ").\n"
+        "The dataset is unpublished and is not distributed with this repository at the host lab's "
+        "request; see README.md > Data availability. Place the file at data/mor_eco.RData.\n"
+        "Without it you can still check every number of the report against the saved outputs: "
+        "python check_report_numbers.py")
 
 
 def _read_df(path, name):
