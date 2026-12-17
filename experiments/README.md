@@ -9,6 +9,8 @@ so results can be checked without the (unpublished) data.
 then averaged. Tree axes: 25 PCoA axes fitted on the training species of each fold, test species
 projected with Gower's add-a-point formula (`phylo_axes.pcoa_fit_project`).
 
+**Shared helpers and `src/`.** `phylo_axes.pcoa_fit_project` is a standalone version of `src/prepare.TrainOnlyPCoA`, kept so that experiment scripts can work directly on distance matrices; both give identical coordinates. Likewise, `common.fold_auc` computes the same fold-averaged AUC as `src/evaluate._foldwise`.
+
 ## Scripts behind the report
 
 | Script | Question | Main result |
