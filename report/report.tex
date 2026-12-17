@@ -187,7 +187,9 @@ significant ($p = 0.07$ with 20 clades, $0.28$ after Holm correction).
 
 Random folds inflate scores, mostly for relatedness: $+0.13$ AUC for the tree and for
 the nearest relatives, $+0.11$ for morphology + tree, against $+0.06$ for morphology
-alone.
+alone. A random split lets the model recognise close relatives of the test
+species instead of learning how body shape relates to ecology, so phylogeny-based scores
+under random folds overstate how well a new, unrelated lineage would be predicted.
 
 \subsection{Distance to the nearest relative}
 \begin{figure}[t]
