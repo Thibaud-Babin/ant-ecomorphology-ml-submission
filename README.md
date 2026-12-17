@@ -115,7 +115,7 @@ tests/                   unit tests
 | Phylogeny | 25 PCoA axes of the patristic distances, **fitted on the training species of each fold**, test species projected (Gower 1968) | `prepare.TrainOnlyPCoA`, `experiments/phylo_axes.py` |
 | Cross-validation | 5 folds × 3 seeds, **whole genera held out**; random folds only to measure inflation | `prepare.get_cv` |
 | Tuning | inner 3-fold CV inside each outer training set, of the same kind as the outer CV | `models.py`, `experiments/e06_model_selection.py` |
-| Metric | macro AUC **computed inside each test fold, then averaged** (pooling folds biases a random model to 0.36) | `evaluate._foldwise`, `common.fold_auc` |
+| Metric | macro AUC **computed inside each test fold, then averaged** (pooling folds pushes a model that only predicts training prevalences down to about 0.35 under genus folds) | `evaluate._foldwise`, `common.fold_auc` |
 | Baselines | dummy; 5 nearest relatives in the tree | `common.oof_phylo_nn` |
 | Tests | Nadeau–Bengio corrected t-test; within-clade permutation tests, Holm-corrected | `e06b`, `e08`, `e17`, `e19` |
 

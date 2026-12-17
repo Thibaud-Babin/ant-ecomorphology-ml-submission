@@ -18,7 +18,7 @@ projected with Gower's add-a-point formula (`phylo_axes.pcoa_fit_project`).
 | `common.py` | Shared helpers: out-of-fold predictions, fold-averaged AUC, nearest-relatives baseline | |
 | `phylo_axes.py` | Train-only PCoA of the tree and its all-species counterpart | |
 | `e05_morph_beyond_relatives.py` | Does morphology add to the labels of the closest relatives? Permutation nulls within clades and within genera | Nesting +0.10; diet, foraging ≈ +0.01 |
-| `e06_model_selection.py` | Nested model selection (logreg L2/L1, SVM, kNN, MLP, random forest, XGBoost), F1 thresholds tuned on inner folds; `random` option for random folds | All tied; logreg L2 0.652 |
+| `e06_model_selection.py` | Nested model selection (logreg L2/L1, SVM, kNN, MLP, random forest, XGBoost), F1 thresholds tuned on inner folds; `random` option for random folds | Tied on average (corrected p ≥ 0.10), XGBoost lower on nesting (p = 0.02); logreg L2 0.652 |
 | `e06b_corrected_ttests.py` | Nadeau–Bengio corrected t-tests on the e06 per-fold results | Logreg beats tree only and nearest relatives; models tie |
 | `e07_learning_curve.py` | AUC vs number of training genera | Still rising except habitat |
 | `e08_nesting_permutations.py` | Nesting: morphology shuffled within 10/20/40 clades | p = 0.005 (20 clades, 200 permutations) |
