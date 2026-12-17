@@ -31,7 +31,7 @@ import pandas as pd
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 from decay_experiment import BINS, FEATURES, MIN_BIN_N, OUT, fixed_label_set
-from prepare import TASKS, _data
+from prepare import ROOT, TASKS, _data
 
 N_BOOT = int(os.environ.get("ANT_N_BOOT", 400))
 RNG = np.random.default_rng(0)
@@ -226,7 +226,7 @@ def main():
     print("\n== GENUS BOOTSTRAP (ratio, logreg) ==", flush=True)
     print(bs[["task", "bin", "n_rows", "n_species", "n_genera", "macro_auc",
               "ci_lo", "ci_hi"]].round(3).to_string(index=False), flush=True)
-    print(f"\nSaved to {OUT}", flush=True)
+    print(f"\nSaved to {OUT.relative_to(ROOT)}", flush=True)
 
 
 if __name__ == "__main__":

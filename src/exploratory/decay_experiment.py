@@ -197,7 +197,7 @@ def main():
     print(a2[(a2.model == "logreg") & a2.enough]
           .pivot_table(index=["task", "bin_lo"], columns="features", values="macro_auc")
           .round(3).to_string(), flush=True)
-    print(f"\nSaved to {OUT}", flush=True)
+    print(f"\nSaved to {OUT.relative_to(ROOT)}", flush=True)
 
 
 if __name__ == "__main__":

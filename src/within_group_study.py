@@ -509,7 +509,7 @@ def plot(summary: pd.DataFrame, r_report: pd.DataFrame) -> None:
     fig.tight_layout()
     path = OUT / "within_group_compare.png"
     fig.savefig(path, dpi=140, bbox_inches="tight")
-    print(f"saved {path}")
+    print(f"saved {path.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
@@ -550,4 +550,4 @@ if __name__ == "__main__":
           [["grouping", "task", "model", "n_paired", "wins"]].to_string(index=False))
 
     plot(summary, r_report)
-    print(f"\nsaved outputs to {OUT}")
+    print(f"\nsaved outputs to {OUT.relative_to(ROOT)}")

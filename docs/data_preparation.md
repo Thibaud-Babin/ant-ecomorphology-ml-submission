@@ -224,9 +224,9 @@ Indicators and eye position are never log-transformed or size-corrected.
 | `ratio` | 343 | `log_size`, `Head_W_HW_rel`, `Head_L_HL_rel`, `Eye_L_EL_rel`, `Mand_L_H_MLF_rel`, `Scape_L_SL_rel`, `Pronotal_W_PW_rel`, `Meta_Femur_L_ML_rel`, `eyeless` |
 | `tri_raw` | 110 | 20 `log_<trait>` columns (incl. Total length), `eye_pos_anteroposterior`, `eye_pos_dorsoventral`, `no_postpetiole` (23 columns) |
 | `tri_ratio` | 110 | `log_size`, 19 `<trait>_rel` columns, the 2 eye positions, `no_postpetiole` (23 columns) |
-| `phylo` | 343 | `phy_1` … `phy_10` |
+| `phylo` | 343 | `phy_1` … `phy_25` |
 
-`mor_tri` has no eyeless species (only *Stenamma debile* is eyeless in `mor_ton`, and `mor_tri` gives it eye length 0.069), hence no `eyeless` column in the `tri_` sets.
+In `mor_ton`, eight species have eye length 0 and get an `eyeless` indicator. `mor_tri` has no eyeless species, hence no `eyeless` column in the `tri_` sets.
 
 ### 5.3 Missing values left in X
 

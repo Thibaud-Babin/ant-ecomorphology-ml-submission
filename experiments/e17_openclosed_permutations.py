@@ -81,4 +81,4 @@ for nc, p in perm.groupby("nc"):
           f"  null mean {p.auc.mean():.3f} sd {p.auc.std():.3f} | "
           f"{int((p.auc >= obs).sum())}/{len(p)} permutations >= observed | p = {pv:.4f}")
 pd.DataFrame(summary).round(4).to_csv(OUT / "exp17_openclosed_summary.csv", index=False)
-print(f"\nsaved to {OUT} ({time.time() - t0:.0f}s)")
+print(f"\nsaved to {OUT.relative_to(REPO)} ({time.time() - t0:.0f}s)")
