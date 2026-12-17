@@ -55,7 +55,22 @@ def _read_df(path, name):
 
 
 def parse_labels(series: pd.Series, trait: str) -> pd.DataFrame:
-    """Split 'A-B-C' strings into a 0/1 matrix. Rows with no label left are all-NaN."""
+    """Split 'A-B-C' label strings into a 0/1 matrix.
+
+    Parameters
+    ----------
+    series : pandas.Series
+        One label string per species, codes separated by '-' (e.g. ``'Om-Ap-Sc'``).
+    trait : str
+        Ecological category (``'diet'``, ``'nesting'``, ``'foraging'`` or ``'habitat'``); selects
+        the code fixes (``FIX_LABELS``) and excluded codes (``DROP_LABELS``) to apply.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Species x labels, 1.0 if the species carries the label, else 0.0. Rows with no label
+        left after cleaning are all-NaN (e.g. species whose only habitat was 'Ge').
+    """
     drop = DROP_LABELS.get(trait, set())
     fix = FIX_LABELS.get(trait, {})
 
@@ -74,7 +89,21 @@ def parse_labels(series: pd.Series, trait: str) -> pd.DataFrame:
 
 
 def phylo_distances(phy, order) -> pd.DataFrame:
-    """Patristic (along-the-tree) distance matrix between tips, reordered to `order`."""
+    """Patristic (along-the-tree) distance matrix between tips.
+
+    Parameters
+    ----------
+    phy : dict-like
+        Phylogeny as read from the RData file (``edge``, ``edge.length``, ``tip.label``).
+    order : list of str
+        Species names; rows and columns of the result follow this order.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Symmetric species x species matrix of branch-length distances (Myr): the length of
+        the path from one tip up to the most recent common ancestor and down to the other.
+    """
     edge = np.asarray(phy["edge"]).astype(int)
     el = np.asarray(phy["edge.length"], float)
     tips = [str(x) for x in phy["tip.label"]]

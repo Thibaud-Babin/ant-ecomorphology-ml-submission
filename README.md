@@ -94,15 +94,21 @@ src/                     data pipeline and evaluation (imported by everything el
                            (plot_lda_insights.py reads results/ written by src/evaluate.py: run that first)
 experiments/             one script per result of the report (run from this folder)
   common.py, phylo_axes.py shared helpers (train-only PCoA, fold-averaged scores)
-  e05 ... e20              see the table below
+  e05 ... e21              see the table below
   exploratory/             earlier or superseded analyses (see experiments/README.md)
   outputs/                 CSV, logs and figures produced by the scripts
 report/                  LaTeX source, bibliography and figures of the report
 docs/                    claims.md (report number -> script -> output), data-preparation guide,
                          write-ups of two exploratory studies
 check_report_numbers.py  recomputes every report number from experiments/outputs/
-tests/                   unit tests
+tests/                   unit test of the fold-averaged AUC
+data/                    put mor_eco.RData here (not distributed; see data/README.md)
 ```
+
+---
+
+Each folder has a short README. Docstrings: functions used by other modules follow the NumPy
+style (Parameters / Returns); small helpers inside one script have a one-line docstring.
 
 ---
 

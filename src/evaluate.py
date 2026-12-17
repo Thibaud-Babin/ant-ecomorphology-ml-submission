@@ -26,8 +26,28 @@ OUT = ROOT / "results"
 def oof_proba(X, Y, model, scheme, seed, **pipe_kw):
     """Out-of-fold probabilities: each species is predicted by a model that never saw it.
 
-    Also returns the test-fold index of each species, so ranking metrics can be
-    computed within folds instead of on pooled predictions.
+    Parameters
+    ----------
+    X : pandas.DataFrame
+        Species x features.
+    Y : pandas.DataFrame
+        Species x labels (0/1).
+    model : str
+        Name of a model registered in ``models.py``.
+    scheme : {"genus", "random"}
+        Cross-validation scheme (see ``prepare.get_cv``).
+    seed : int
+        Fold assignment to use.
+    **pipe_kw
+        Passed to ``models.build`` (e.g. preprocessing options).
+
+    Returns
+    -------
+    P : numpy.ndarray
+        Species x labels predicted probabilities.
+    fold : numpy.ndarray
+        Test-fold index of each species, so ranking metrics can be computed within folds
+        instead of on pooled predictions.
     """
     P = np.zeros(Y.shape)
     fold = np.full(len(Y), -1)
@@ -97,11 +117,27 @@ def overall_scores(Y, P, fold):
     }
 
 def global_summary(overall, baseline="dummy", exclude_tasks=(), metrics=None):
-    """One row per (scheme, model): equal-weight mean over tasks, plus skill vs baseline.
+    """One row per (scheme, model): equal-weight mean over tasks, plus skill vs a baseline.
 
-    skill = (score_model - score_baseline) / (1 - score_baseline): share of the gap to a
-    perfect score that the model closes. Seed SD is the spread over seeds of the
-    global score (it reflects fold randomness only, not sampling uncertainty).
+    skill = (score_model - score_baseline) / (1 - score_baseline): the share of the gap to a
+    perfect score that the model closes. Seed SD is the spread over seeds of the global score
+    (fold randomness only, not sampling uncertainty).
+
+    Parameters
+    ----------
+    overall : pandas.DataFrame
+        Per-run scores as produced by ``run`` (one row per scheme, model, task and seed).
+    baseline : str, default "dummy"
+        Model used as reference for the skill score.
+    exclude_tasks : sequence of str, default ()
+        Tasks left out of the mean.
+    metrics : list of str, optional
+        Metrics to summarise; defaults to F1 (macro, micro, samples), macro AUC and macro AP.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Mean score and skill per metric, indexed by (scheme, model).
     """
     m = list(metrics or ["macro_f1", "micro_f1", "samples_f1", "macro_auc", "macro_ap"])
     d = overall[~overall.task.isin(exclude_tasks)]
@@ -177,7 +213,19 @@ def run(tasks=TASKS, features="ratio", models=None,
 
 
 def plot_confusion(cms, task, model="lda", scheme="genus"):
-    """Grid of 2x2 matrices (one per label), averaged over seeds."""
+    """Grid of 2x2 confusion matrices (one per label), averaged over seeds, saved as PNG.
+
+    Parameters
+    ----------
+    cms : pandas.DataFrame
+        Per-label confusion counts (tn, fp, fn, tp) as produced by ``run``.
+    task : str
+        Ecological category to plot.
+    model : str, default "lda"
+        Registered model name.
+    scheme : {"genus", "random"}, default "genus"
+        Cross-validation scheme.
+    """
     d = cms[(cms.task == task) & (cms.model == model) & (cms.scheme == scheme)]
     d = d.groupby("label")[["tn", "fp", "fn", "tp"]].mean()
     n = len(d)

@@ -43,7 +43,20 @@ def pcoa_fit_project(D2_tr, D2_te_tr, k):
 
 
 def all_tips_axes(species, k):
-    """PCoA axes fitted on all species at once (used only to compare with the train-only version)."""
+    """PCoA axes fitted on all species at once (only to compare with the train-only version).
+
+    Parameters
+    ----------
+    species : pandas.Index
+        Species to return.
+    k : int
+        Number of axes.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Species x k axes.
+    """
     D2 = D_ALL.to_numpy() ** 2
     n = len(D2); J = np.eye(n) - 1 / n
     w, V = np.linalg.eigh(-0.5 * J @ D2 @ J)
@@ -53,7 +66,30 @@ def all_tips_axes(species, k):
 
 
 def run(task, k, mode, morph, mk, scheme, seed):
-    """Out-of-fold scores of a logistic regression on k tree axes ('all' or 'train' PCoA), with or without morphology."""
+    """Out-of-fold scores of a logistic regression on k tree axes, with or without morphology.
+
+    Parameters
+    ----------
+    task : str
+        Ecological category.
+    k : int
+        Number of PCoA axes.
+    mode : {"all", "train"}
+        PCoA fitted once on all species, or on the training species of each fold.
+    morph : bool
+        Add the morphology features.
+    mk : callable
+        Returns a fresh unfitted model.
+    scheme : {"genus", "random"}
+        Cross-validation scheme.
+    seed : int
+        Fold assignment to use.
+
+    Returns
+    -------
+    dict
+        Metrics of ``common.scores``, including ``fold_auc``.
+    """
     Xm, Y, _ = make_dataset(task, "ratio")
     sp = Y.index
     D2 = D_ALL.loc[sp, sp].to_numpy() ** 2
