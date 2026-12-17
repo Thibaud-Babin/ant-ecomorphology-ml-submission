@@ -101,6 +101,7 @@ report/                  LaTeX source, bibliography and figures of the report
 docs/                    claims.md (report number -> script -> output), data-preparation guide,
                          write-ups of two exploratory studies
 check_report_numbers.py  recomputes every report number from experiments/outputs/
+clean_logs.py            maintenance: strips Python warnings and local paths from the saved logs
 tests/                   unit test of the fold-averaged AUC
 data/                    put mor_eco.RData here (not distributed; see data/README.md)
 ```

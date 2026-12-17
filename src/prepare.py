@@ -35,7 +35,7 @@ except ImportError:  # scripts run with src/ on sys.path (experiments, src/*.py)
 ROOT = Path(__file__).resolve().parents[1]
 
 # --------------------------------------------------------------------------------------
-# Configuration: every data-preparation decision lives here
+# Configuration: every data-preparation decision we decided lives here
 # --------------------------------------------------------------------------------------
 CONFIG = {
     # Labels with fewer species than this (after merges) are dropped from the task.
@@ -376,6 +376,14 @@ class SizeResidualizer(BaseEstimator, TransformerMixin):
     are learned on the training species only, excluding rows where a body part is
     structurally absent so zero-replacement values do not skew the regression.
     Use with the `raw` / `tri_raw` sets.
+
+    Parameters
+    ----------
+    size_col : str, default "log_Weber_L_WL"
+        Column used as body size (log Weber's length).
+    skip_prefixes : tuple of str
+        Columns starting with these prefixes are left unchanged (absence indicators, tree
+        axes, eye position).
     """
 
     def __init__(self, size_col: str = "log_Weber_L_WL", skip_prefixes=("eyeless", "no_", "phy_", "eye_pos")):
@@ -440,6 +448,11 @@ class PhylogenyAwareScaler(BaseEstimator, TransformerMixin):
     tree distances. Dividing all `phy_*` columns by a single training-fold scale factor
     (the leading axis std) preserves pairwise phylogenetic distances while matching the
     unit scale of standardised morphology.
+
+    Parameters
+    ----------
+    phylo_prefix : str, default "phy_"
+        Prefix of the tree-axis columns scaled as one block.
     """
 
     def __init__(self, phylo_prefix: str = "phy_"):
@@ -485,6 +498,11 @@ class TrainOnlyPCoA(BaseEstimator, TransformerMixin):
     squared distances to the training species and b the diagonal of the training Gram
     matrix. Training species get back exactly their fitted coordinates. Other columns
     pass through unchanged, so no preprocessing step sees the test species.
+
+    Parameters
+    ----------
+    phylo_prefix : str, default "phy_"
+        Prefix of the tree-axis columns to recompute; their number sets the number of axes.
     """
 
     def __init__(self, phylo_prefix: str = "phy_"):

@@ -51,6 +51,19 @@ class _ProbSVC(BaseEstimator, ClassifierMixin):
 
     Avoids internal Platt-calibration CV failures on rare labels in small subsets
     while aligning P >= 0.5 with the balanced margin and preserving exact ranking.
+
+    Parameters
+    ----------
+    C : float, default 1.0
+        Regularisation strength of the SVM (smaller = stronger regularisation).
+    kernel : str, default "rbf"
+        Kernel passed to ``sklearn.svm.SVC``.
+    gamma : str or float, default "scale"
+        Kernel coefficient passed to ``SVC``.
+    class_weight : dict or "balanced", default "balanced"
+        Class weights; "balanced" reweights rare labels.
+    random_state : int, default 0
+        Seed passed to ``SVC``.
     """
 
     def __init__(self, C=1.0, kernel="rbf", gamma="scale", class_weight="balanced", random_state=0):
@@ -127,7 +140,15 @@ ACTIVE = [BASELINE] + [n for n, s in MODELS.items()
 
 
 class GenusKFold:
-    """Inner CV for GridSearchCV: whole genera per fold. Reads genus from X.index."""
+    """Inner CV for GridSearchCV: whole genera per fold. Reads genus from X.index.
+
+    Parameters
+    ----------
+    n_splits : int, default 3
+        Number of inner folds.
+    seed : int, default 0
+        Seed of the genus-to-fold assignment (same algorithm as the outer folds).
+    """
     def __init__(self, n_splits=3, seed=0):
         self.n_splits, self.seed = n_splits, seed
 
