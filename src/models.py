@@ -146,11 +146,25 @@ class GenusKFold:
 def build(name, tune=True, est_params=None, n_jobs=1, **pipe_overrides):
     """Pipeline for a registered model.
 
-    tune=True   -> GridSearchCV around the pipeline if the model has a `grid`
-                   (inner genus-grouped CV, fitted on the outer training species only).
-    tune=False  -> the plain pipeline (needed for coefficients, sweeps, plots).
-    est_params  -> fix estimator parameters, e.g. dict(C=0.1, class_weight="balanced").
-    n_jobs      -> grid workers; default 1 keeps inexpensive searches serial.
+    Parameters
+    ----------
+    name : str
+        Model name in the registry (e.g. ``'logreg'``, ``'rf'``, ``'xgb'``).
+    tune : bool, default True
+        If True and the model has a ``grid``, wrap the pipeline in ``GridSearchCV`` (inner
+        genus-grouped CV, fitted on the outer training species only). False returns the plain
+        pipeline (needed for coefficients, sweeps and plots).
+    est_params : dict, optional
+        Fixed estimator parameters, e.g. ``dict(C=0.1, class_weight="balanced")``.
+    n_jobs : int, default 1
+        Grid-search workers; 1 keeps inexpensive searches serial.
+    **pipe_overrides
+        Passed to ``prepare.make_pipeline``.
+
+    Returns
+    -------
+    sklearn estimator
+        Unfitted pipeline, or ``GridSearchCV`` around it.
     """
     spec = MODELS[name]
     est = clone(spec["estimator"])

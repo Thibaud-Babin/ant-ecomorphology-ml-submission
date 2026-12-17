@@ -47,7 +47,8 @@ def plot_heatmap(corr: pd.DataFrame, title: str, path) -> None:
                     ax.text(j, i, f"{value:.2f}", ha="center", va="center", fontsize=13)
 
     fig.tight_layout(pad=3.0)
-    fig.savefig(path, dpi=300, bbox_inches="tight")
+    # 72 dpi gives ~1400 px wide images: sharp at their printed size, and keeps the PDF small
+    fig.savefig(path, dpi=72, bbox_inches="tight")
     plt.close(fig)
     print(f"Saved plot: {path}")
 

@@ -105,7 +105,19 @@ def _merged_labels(task: str) -> pd.DataFrame:
 
 
 def label_report(task: str) -> pd.DataFrame:
-    """One row per label: species count and what happens to it (kept / merged / dropped)."""
+    """Summarise what happens to each label of a task.
+
+    Parameters
+    ----------
+    task : str
+        Ecological category (``'diet'``, ``'nesting'``, ``'foraging'`` or ``'habitat'``).
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per label: number of species carrying it and its status (kept, merged into
+        another label, or dropped for having fewer than ``CONFIG['min_species_per_label']``).
+    """
     raw = _data()["labels"][TASKS[task]]
     M = _merged_labels(task)
     minimum = CONFIG["min_species_per_label"]
@@ -130,11 +142,21 @@ def label_report(task: str) -> pd.DataFrame:
 
 
 def make_targets(task: str) -> pd.DataFrame:
-    """0/1 matrix (species x kept labels) for a task.
+    """0/1 target matrix (species x kept labels) for a task.
 
-    Species with no known label left (NaN, e.g. habitat 'Ge' only, or whose only labels
-    were dropped) are removed from THIS task only: an all-zero row would wrongly mean
-    "none of these labels".
+    Species with no known label left (NaN, e.g. habitat 'Ge' only, or whose only labels were
+    dropped) are removed from this task only: an all-zero row would wrongly mean "none of
+    these labels".
+
+    Parameters
+    ----------
+    task : str
+        Ecological category (``'diet'``, ``'nesting'``, ``'foraging'`` or ``'habitat'``).
+
+    Returns
+    -------
+    pandas.DataFrame
+        Species x kept labels, values 0 or 1.
     """
     M = _merged_labels(task)
     counts = M.sum()
@@ -241,10 +263,20 @@ def _phylo_eig():
 def phylo_axes(k: int | None = None) -> pd.DataFrame:
     """First k axes of a PCoA of the tree distances (classical MDS), on all 343 species.
 
-    Uses no labels, but the test species then help draw the axes. Inside cross-validation
-    make_pipeline (phylo_fit="train", the default) refits these columns on the training
-    species of each fold and projects the test species (TrainOnlyPCoA), so the values
+    Uses no labels, but the test species then help draw the axes. Inside cross-validation,
+    ``make_pipeline`` (``phylo_fit="train"``, the default) refits these columns on the training
+    species of each fold and projects the test species (``TrainOnlyPCoA``), so the values
     returned here only serve as placeholders there.
+
+    Parameters
+    ----------
+    k : int, optional
+        Number of axes; defaults to ``CONFIG['n_phylo_axes']`` (25).
+
+    Returns
+    -------
+    pandas.DataFrame
+        343 species x k columns named ``phy_1`` ... ``phy_k``.
     """
     k = k or CONFIG["n_phylo_axes"]
     vals, vecs, index = _phylo_eig()
@@ -255,15 +287,27 @@ def phylo_axes(k: int | None = None) -> pd.DataFrame:
 
 
 def make_features(name: str) -> pd.DataFrame:
-    """Feature set by name. Combine with '+', e.g. 'ratio+phylo' or 'ratio+phylo:20'.
+    """Feature set by name; combine sets with '+', e.g. ``'ratio+phylo'`` or ``'ratio+phylo:20'``.
 
-    raw        log of the 8 mor_ton traits + 'eyeless'                 (343 species)
-    ratio      log(trait / Weber's length) + log_size + 'eyeless'      (343 species)
-    GM         Mosimann log-shape ratios (subtract log geometric mean) (343 species)
-    tri_raw    same as raw for the 20 mor_tri traits + eye position     (110 species)
-    tri_ratio  same as ratio for mor_tri + eye position                 (110 species)
-    tri_GM     same as GM for mor_tri + eye position                    (110 species)
-    phylo      first k axes of the phylogeny (PCoA); optional 'phylo:k' (343 species)
+    Available sets::
+
+        raw        log of the 8 mor_ton traits + 'eyeless'                 (343 species)
+        ratio      log(trait / Weber's length) + log_size + 'eyeless'      (343 species)
+        GM         Mosimann log-shape ratios (subtract log geometric mean) (343 species)
+        tri_raw    same as raw for the 20 mor_tri traits + eye position     (110 species)
+        tri_ratio  same as ratio for mor_tri + eye position                 (110 species)
+        tri_GM     same as GM for mor_tri + eye position                    (110 species)
+        phylo      first k axes of the phylogeny (PCoA); optional 'phylo:k' (343 species)
+
+    Parameters
+    ----------
+    name : str
+        One set name, or several joined with '+'.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Species x features. Combined sets keep only the species present in every part.
     """
     parts = []
     for part in name.split("+"):
@@ -293,9 +337,24 @@ def make_features(name: str) -> pd.DataFrame:
 # G. Main interface
 # --------------------------------------------------------------------------------------
 def make_dataset(task: str, features: str = "ratio"):
-    """Return X (features), Y (0/1 labels) and groups (genus), aligned on the same species.
+    """Features, targets and genus groups for one task, aligned on the same species.
 
-    X may still contain NaN: imputation happens inside the pipeline (make_pipeline).
+    Parameters
+    ----------
+    task : str
+        Ecological category (``'diet'``, ``'nesting'``, ``'foraging'`` or ``'habitat'``).
+    features : str, default "ratio"
+        Feature set name, as accepted by ``make_features``.
+
+    Returns
+    -------
+    X : pandas.DataFrame
+        Species x features. May still contain NaN: imputation happens inside the pipeline
+        (``make_pipeline``), fitted on the training folds only.
+    Y : pandas.DataFrame
+        Species x kept labels (0/1), from ``make_targets``.
+    groups : pandas.Series
+        Genus of each species, used for genus-held-out cross-validation.
     """
     if task not in TASKS:
         raise ValueError(f"Unknown task {task!r}; choose from {list(TASKS)}")
@@ -488,17 +547,34 @@ class TrainOnlyPCoA(BaseEstimator, TransformerMixin):
 def make_pipeline(model, impute: str = "median", scale: bool = True,
                   size_residuals: bool = False, phylo_block_scale: bool = False,
                   phylo_fit: str = "train"):
-    """(tree axes) -> imputation -> (size residuals) -> (standardisation) -> model.
+    """Preprocessing + model pipeline: (tree axes) -> imputation -> (size residuals) -> (standardisation) -> model.
 
-    Pass the result to cross-validation: every learned step is then fitted on the
-    training species of each fold only (no leakage).
-    impute: "median", "knn", "iterative" or None (for models that accept NaN).
-    phylo_block_scale: if True, divide all `phy_*` PCoA axes by one scale factor
-    instead of z-scoring them column-wise. Off by default: it is an experimental
-    variant, and the default keeps the runs recorded in experiments/outputs/ reproducible.
-    phylo_fit: "train" (default) refits the `phy_*` PCoA axes on the training species of
-    each fold and projects the test species (TrainOnlyPCoA); "all" keeps the axes computed
-    once on all species (old behaviour). No effect when X has no `phy_*` column.
+    Pass the result to cross-validation: every learned step is then fitted on the training
+    species of each fold only (no leakage).
+
+    Parameters
+    ----------
+    model : estimator
+        Unfitted scikit-learn classifier placed at the end of the pipeline.
+    impute : {"median", "knn", "iterative", None}, default "median"
+        Imputation of missing measurements; None for models that accept NaN.
+    scale : bool, default True
+        Standardise every feature (z-score fitted on the training folds).
+    size_residuals : bool, default False
+        Replace each log trait by its residual from a regression on log Weber's length
+        (allometric correction, fitted on the training folds).
+    phylo_block_scale : bool, default False
+        Divide all ``phy_*`` PCoA axes by one common scale factor instead of z-scoring them
+        column-wise. Experimental variant, off so that the recorded runs stay reproducible.
+    phylo_fit : {"train", "all"}, default "train"
+        "train" refits the ``phy_*`` PCoA axes on the training species of each fold and
+        projects the test species (``TrainOnlyPCoA``); "all" keeps the axes computed once on
+        all species (old behaviour). No effect when X has no ``phy_*`` column.
+
+    Returns
+    -------
+    sklearn.pipeline.Pipeline
+        Unfitted pipeline with pandas output.
     """
     if phylo_fit not in ("train", "all"):
         raise ValueError(f"phylo_fit must be 'train' or 'all', got {phylo_fit!r}")
@@ -572,13 +648,40 @@ def make_folds() -> pd.DataFrame:
 
 
 def get_cv(X: pd.DataFrame, scheme: str = "genus", seed: int = 0):
-    """List of (train_idx, test_idx) for the species in X; pass as `cv=` to sklearn."""
+    """Cross-validation splits for the species in X.
+
+    Parameters
+    ----------
+    X : pandas.DataFrame
+        Data indexed by species; only its index is used.
+    scheme : {"genus", "random"}, default "genus"
+        "genus" keeps every genus within one fold; "random" assigns species at random.
+    seed : int, default 0
+        Which of the fixed fold assignments (``CONFIG['seeds']``) to use.
+
+    Returns
+    -------
+    list of (numpy.ndarray, numpy.ndarray)
+        (train_idx, test_idx) positions, one pair per fold; can be passed as ``cv=`` to
+        scikit-learn.
+    """
     folds = make_folds().loc[X.index, f"{scheme}_s{seed}"].to_numpy()
     return [(np.where(folds != f)[0], np.where(folds == f)[0]) for f in np.unique(folds)]
 
 
 def save_folds(path: Path | None = None) -> Path:
-    """Write the fold assignment of every species and scheme to CSV and return its path."""
+    """Write the fold assignment of every species and scheme to CSV.
+
+    Parameters
+    ----------
+    path : pathlib.Path, optional
+        Output file; defaults to ``data/processed/folds.csv``.
+
+    Returns
+    -------
+    pathlib.Path
+        Path of the written file.
+    """
     path = path or ROOT / "data" / "processed" / "folds.csv"
     path.parent.mkdir(parents=True, exist_ok=True)
     make_folds().to_csv(path)
