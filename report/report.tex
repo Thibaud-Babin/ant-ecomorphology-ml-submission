@@ -45,7 +45,7 @@ with no close relative in the training set. Diet and foraging are mostly inherit
 the phylogeny alone does better, and morphology adds little to it. Habitat is
 unpredictable unless grouped into closed vs open. Model choice barely matters, but the
 validation protocol does: under the same protocol, the 77--85\% accuracy reported by a
-previous study falls to 41--63\%.
+previous study falls to 38--62\%.
 \end{abstract}
 
 % ==============================================================================
@@ -162,7 +162,7 @@ regression; tree = 25 train-only PCoA axes. Best per column in bold.}
 Features & Diet & Forag. & Nest. & Habitat & Mean \\
 \midrule
 Dummy                 & 0.50 & 0.50 & 0.50 & 0.50 & 0.50 \\
-5 nearest relatives   & 0.715 & 0.701 & 0.541 & \textbf{0.533} & 0.623 \\
+5 nearest relatives   & 0.715 & 0.701 & 0.533 & \textbf{0.541} & 0.623 \\
 Morphology            & 0.655 & 0.643 & \textbf{0.640} & 0.513 & 0.613 \\
 Tree                  & 0.726 & 0.715 & 0.530 & 0.523 & 0.624 \\
 Morphology + tree     & \textbf{0.748} & \textbf{0.742} & 0.597 & 0.522 & \textbf{0.652} \\
@@ -254,17 +254,17 @@ enough.
 \toprule
 Target & Majority & OOB (theirs) & Species out & Genus out \\
 \midrule
-Functional role & 0.30 & 0.80 & 0.54 & 0.41 \\
-Nesting niche   & 0.38 & 0.84 & 0.68 & 0.61 \\
-Foraging niche  & 0.36 & 0.83 & 0.67 & 0.63 \\
-Ecomorph        & 0.25 & 0.79 & 0.55 & 0.45 \\
+Functional role & 0.28 & 0.83 & 0.53 & 0.38 \\
+Nesting niche   & 0.38 & 0.86 & 0.67 & 0.60 \\
+Foraging niche  & 0.38 & 0.85 & 0.67 & 0.62 \\
+Ecomorph        & 0.25 & 0.80 & 0.59 & 0.46 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 Their out-of-bag accuracy is reproduced (Table~\ref{tab:sosiak}), but it is computed
 on specimens, so the other specimens of the same species are in the training set.
-Holding out whole species costs 15--26 points and holding out genera 20--39 points; for
+Holding out whole species costs 18--31 points and holding out genera 23--45 points; for
 functional role and ecomorph, the remaining accuracy is only 10--20 points above the
 majority class. The issue is the validation protocol, not the data or the model.
 
@@ -276,7 +276,7 @@ closely related species. Within a genus, the morphologically closest congener sh
 the diet, nesting or habitat of a species no more often than a random congener; only
 foraging shows a weak signal ($+0.09$, sign test $p = 0.008$ over 30 genus--label
 cells). Models trained inside the 6 genera with at least 10 species are too unstable to
-conclude (AUC 0.43--0.61 on 11--15 labels per category). Shuffling morphology within genera does
+conclude (AUC 0.43--0.61 on 11--36 genus--label cells per category). Shuffling morphology within genera does
 not remove its contribution, whereas shuffling it within larger clades does. The
 adaptive signal we detect thus separates genera that independently evolved the same
 nesting habit, which is the signature of convergence.
@@ -287,8 +287,8 @@ closed vs open vegetation) rather than the biome. This agrees with \cite{Sosiak2
 target was a vertical stratum (arboreal, epigaeic, leaf litter, subterranean).
 
 \paragraph{Limits}
-The signal is real but moderate: outside habitat, AUCs lie between 0.60 and 0.75
-(0.5 = chance), only the nesting gain over relatedness remains significant after
+The signal is real but moderate: outside habitat, the best feature set reaches AUC
+0.64--0.75 (0.5 = chance), only the nesting gain over relatedness remains significant after
 correction for multiple tests, and models differ significantly only for XGBoost on
 nesting.
 Our 343 species are a small and biased sample of more than 14\,000 described ants.
@@ -301,7 +301,7 @@ tests and should be checked on more species. In addition, using only a single se
 
 \paragraph{What this means for the field}
 Model choice changed our results by at most 0.02 AUC, while the validation protocol
-changed those of \cite{Sosiak2021} by 20--39 accuracy points. For ecomorphological
+changed those of \cite{Sosiak2021} by 23--45 accuracy points. For ecomorphological
 prediction, how models are evaluated matters more than which model is used.
 
 \section{Conclusion}
@@ -337,7 +337,7 @@ without their uncertainty
 We measured this failure mode directly. Random folds overestimate relatedness-based
 models by up to 0.13 AUC compared with genus-held-out folds; for nesting, relatedness
 falls to chance for isolated lineages; habitat is not predictable from the detailed
-biomes; and the published 77--85\% accuracy of \cite{Sosiak2021} falls to 41--63\% when
+biomes; and the published 77--85\% accuracy of \cite{Sosiak2021} falls to 38--62\% when
 genera are held out. We therefore report only genus-held-out results, always next to a
 nearest-relatives baseline, report performance as a function of phylogenetic distance
 so that users can judge reliability for a given lineage, do not release predictions for
